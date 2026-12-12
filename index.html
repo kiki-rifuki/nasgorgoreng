@@ -46,6 +46,10 @@ body{font-family:'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--
 .var i{display:block;font-style:normal;font-size:40px;font-weight:600}
 .wm{display:flex;align-items:center;gap:12px;font-size:36px;font-weight:700;color:var(--tx);white-space:nowrap}
 .wm img{max-height:64px;max-width:260px}
+.ck{display:block;width:13px;height:25px;border:solid currentColor;border-width:0 6px 6px 0;transform:translateY(-3px) rotate(45deg)}
+.st{display:block;position:relative;width:26px;height:26px}
+.st::before,.st::after{content:"";position:absolute;left:0;top:0;width:100%;height:100%;background:currentColor;border-radius:3px}
+.st::after{transform:rotate(45deg)}
 #sbar{position:absolute;left:12px;right:12px;bottom:12px;background:var(--sf);border-radius:24px;padding:10px 14px;display:none;align-items:center;gap:12px;box-shadow:0 4px 16px rgba(0,0,0,.25);z-index:2}
 #sbar.show{display:flex}
 #sbar b{font-size:15px;min-width:64px}
@@ -150,8 +154,8 @@ const DEF=JSON.parse(JSON.stringify(D));
 const HTML={
 deco:'',shape:'',img:'<div class="ph">Tambah gambar produk</div>',
 title:'<div class="title"></div>',tag:'<div class="tag"></div>',desc:'<div class="desc"></div>',
-orig:'<div class="badge b1"><span class="ic">&#10003;</span><span></span></div>',
-qual:'<div class="badge b2"><span class="ic">&#9733;</span><span></span></div>',
+orig:'<div class="badge b1"><span class="ic"><i class="ck"></i></span><span></span></div>',
+qual:'<div class="badge b2"><span class="ic"><i class="st"></i></span><span></span></div>',
 var:'<div class="var"><b></b><i>Varian</i></div>',
 wm:'<div class="wm"><img alt="" style="display:none"><span></span></div>'
 };
@@ -236,7 +240,7 @@ e.addEventListener('pointermove',mv);e.addEventListener('pointerup',up);e.addEve
 area.addEventListener('pointerdown',ev=>{if(ev.target===area)sel(null);});
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const pickOne=a=>a[Math.floor(Math.random()*a.length)];
-const SHP=[{w:1,h:1,b:'50%'},{w:1,h:1,b:'30%'},{w:1.9,h:1,b:'999px'},{w:1,h:1,b:'0 100% 0 100%'},{w:1,h:1,b:'58% 42% 55% 45%/48% 56% 44% 52%'},{w:1,h:1,b:'100% 0 100% 0'},{w:1,h:1,b:'50%',ring:1},{g:'\u2726'},{g:'\u2605'},{k:'cookie'},{k:'cookie'},{k:'flower'},{k:'flower'},{k:'sun'},{k:'sun'},{k:'burst'},{w:.55,h:1,b:'999px',v:1},{w:1,h:.55,b:'999px'},{w:1,h:.8,b:'999px 999px 0 0'}];
+const SHP=[{w:1,h:1,b:'50%'},{w:1,h:1,b:'30%'},{w:1.9,h:1,b:'999px'},{w:1,h:1,b:'0 100% 0 100%'},{w:1,h:1,b:'58% 42% 55% 45%/48% 56% 44% 52%'},{w:1,h:1,b:'100% 0 100% 0'},{w:1,h:1,b:'50%',ring:1},{k:'cookie'},{k:'cookie'},{k:'flower'},{k:'flower'},{k:'sun'},{k:'sun'},{k:'burst'},{w:.55,h:1,b:'999px',v:1},{w:1,h:.55,b:'999px'},{w:1,h:.8,b:'999px 999px 0 0'}];
 const COL=['p','pc','tc','sc'];
 function comp(el,type,z,c,c2){
 el.style.width=el.style.height=z+'px';
@@ -275,8 +279,8 @@ D.filter(d=>d.auto).forEach(d=>removeEl(d.id));
 const m=L.m,bands=[[L.t[0],130],[L.t[1],55],[L.t[2],70]];
 const pool=SHP.slice().sort(()=>Math.random()-.5),pl=[];
 let n=0;
-for(let i=0;i<80&&n<2;i++){
-const a=rnd(0,Math.PI*2),rad=rnd(340,470),z=Math.round(rnd(110,230));
+for(let i=0;i<80&&n<3;i++){
+const a=rnd(0,Math.PI*2),rad=rnd(340,470),z=Math.round(rnd(90,170));
 const x=Math.round(Math.max(30,Math.min(1050,540+Math.cos(a)*rad*1.15)));
 const y=Math.round(Math.max(30,Math.min(1050,m+Math.sin(a)*rad)));
 if(bands.some(b=>Math.abs(y-b[0])<b[1]+z*.45))continue;
