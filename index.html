@@ -178,14 +178,14 @@ input[type=range]{height:30px;width:100%;accent-color:var(--p);margin:2px 0 0}
 const $=s=>document.querySelector(s);
 const root=document.documentElement,stage=$('#stage'),inner=$('#inner'),view=$('#view'),scaler=$('#scaler'),area=$('#area'),panel=$('#panel');
 const H=(h,s,l)=>`hsl(${((h%360)+360)%360} ${s}% ${l}%)`;
-const st={mode:'min',orig:{},bgc:null,bt:0,W:1080,H:1080,LW:1080,LH:1080,ox:0,oy:0,f:1,m:660,h:265,s:60,dark:false,uiDark:false,n:0,sel:null,count:3,k:1,tab:null};
+const st={mode:'min',orig:{},bgc:null,bt:0,W:1080,H:1080,LW:1080,LH:1080,ox:0,oy:0,f:1,m:540,h:265,s:60,dark:false,uiDark:false,n:0,sel:null,count:3,k:1,tab:null};
 const NAMES={deco:'Dekor',shape:'Bentuk',img:'Foto 1',img2:'Foto 2',img3:'Foto 3',title:'Judul',tag:'Tagline',desc:'Deskripsi',orig:'Original',qual:'Kualitas',var:'Varian',wm:'Watermark',size:'Ukuran',dimh:'Garis lebar',dimv:'Garis tinggi'};
 const D=[
 {id:'deco',x:900,y:170,s:1,r:14,on:true},
 {id:'shape',x:540,y:670,s:1,r:0,on:true},
-{id:'img2',x:540,y:660,s:1,r:0,on:false},
-{id:'img3',x:540,y:660,s:1,r:0,on:false},
-{id:'img',x:540,y:660,s:1,r:0,on:true},
+{id:'img2',x:540,y:540,s:1,r:0,on:false},
+{id:'img3',x:540,y:540,s:1,r:0,on:false},
+{id:'img',x:540,y:540,s:1,r:0,on:true},
 {id:'title',x:540,y:170,s:1,r:0,on:true},
 {id:'tag',x:540,y:325,s:1,r:0,on:true},
 {id:'desc',x:540,y:975,s:1,r:0,on:true},
@@ -333,7 +333,7 @@ D.push(d);DEF.push(JSON.parse(JSON.stringify(d)));NAMES[id]='Acak '+st.n;
 place(d);if(!o.q){chips();sel(id);}
 }
 function removeEl(id){els[id].remove();delete els[id];D.splice(D.findIndex(d=>d.id===id),1);const i=DEF.findIndex(d=>d.id===id);if(i>=0)DEF.splice(i,1);delete NAMES[id];}
-const LAY=[{t:[170,325,975],m:660},{t:[780,925,1010],m:380},{t:[130,260,1000],m:650}];
+const LAY=[{t:[170,325,975],m:540},{t:[780,925,1010],m:540},{t:[130,260,1000],m:540}];
 function shuffle(){
 st.mode='rand';
 const L=pickOne(LAY),m=L.m;
@@ -365,7 +365,7 @@ chips();
 function resetAll(){
 D.filter(d=>d.id.startsWith('rnd')).forEach(d=>removeEl(d.id));
 DEF.forEach(o=>{const d=get(o.id);if(!d)return;d.x=o.x;d.y=o.y;d.s=o.s;d.r=o.r;place(d);});
-st.n=0;st.f=1;st.m=660;arrange();autoDeco(LAY[0]);syncOn();sizeChips();sel(null);toast('Elemen direset');
+st.n=0;st.f=1;st.m=540;arrange();autoDeco(LAY[0]);syncOn();sizeChips();sel(null);toast('Elemen direset');
 }
 $('#add').onclick=addRandom;
 $('#shuf').onclick=shuffle;
@@ -433,7 +433,7 @@ function fitText(id,cls,max,lh,lines,min){const t=els[id].querySelector('.'+cls)
 function fitBadge(id){const e=els[id],t=e.querySelector('.badge span:last-child');let f=42;t.style.fontSize=f+'px';while(e.offsetWidth>900&&f>22){f-=2;t.style.fontSize=f+'px';}}
 function fitAll(){fitTitle();fitText('tag','tag',50,1.1,2,32);fitText('desc','desc',36,1.3,3,22);['orig','qual','size'].forEach(fitBadge);}
 function minimal(q){
-st.mode='min';st.f=.85;st.m=620;st.L=LAY[0];
+st.mode='min';st.f=.85;st.m=540;st.L=LAY[0];
 D.filter(d=>d.auto).forEach(d=>removeEl(d.id));
 ['title','tag','desc'].forEach((id,i)=>{const d=get(id);d.x=540;d.y=[165,310,1020][i];d.s=1;d.r=0;place(d);});
 arrange();sizeChips();
