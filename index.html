@@ -11,7 +11,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 body{font-family:'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--tx);display:flex;flex-direction:column;height:100dvh;overflow:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-#bar{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--sf);flex:none}
+#bar{display:flex;align-items:center;gap:4px;padding:8px 6px;background:var(--sf);flex:none}
 .tabs{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
 .tabs::-webkit-scrollbar{display:none}
 .ib{width:38px;height:38px;border-radius:50%;border:0;background:transparent;color:var(--tx);display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;padding:0}
@@ -19,6 +19,9 @@ body{font-family:'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--
 .ib.on{background:var(--p);color:var(--onp)}
 .ib.ex{background:var(--pc);color:var(--onpc)}
 .ib.ex.on{background:var(--p);color:var(--onp)}
+.ib.tb{width:40px;height:50px;border-radius:14px;flex-direction:column;gap:2px;font:600 10px 'Outfit',sans-serif}
+.acts{display:flex;flex:none}
+.acts .ib{width:34px}
 .sep{width:1px;height:24px;background:var(--ol);opacity:.5;flex:none;margin:0 5px}
 #panel{background:var(--sf);border-radius:0 0 28px 28px;max-height:0;overflow-y:auto;padding:0 16px;transition:max-height .25s,padding .25s;position:absolute;left:0;right:0;top:100%;z-index:3;box-shadow:0 6px 16px rgba(0,0,0,.12)}
 #panel.open{max-height:44dvh;padding:6px 16px 18px}
@@ -45,8 +48,8 @@ body{font-family:'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--
 .var{background:var(--sc);color:var(--onsc);border-radius:70px;padding:26px 54px;text-align:center}
 .var b{display:block;font-size:140px;font-weight:800;line-height:.95}
 .var i{display:block;font-style:normal;font-size:40px;font-weight:600}
-.wm{display:flex;align-items:center;gap:12px;font-size:36px;font-weight:700;color:var(--tx);white-space:nowrap}
-.wm img{max-height:64px;max-width:260px}
+.wm{display:flex;align-items:center;gap:14px;font-size:40px;font-weight:700;color:var(--tx);white-space:nowrap}
+.wm img{max-height:72px;max-width:300px}
 .b3{background:var(--sc);color:var(--onsc)}.b3 .ic{background:var(--onsc);color:var(--sc)}
 .rl{display:block;width:30px;height:18px;border:5px solid currentColor;border-radius:4px}
 .dmh{display:flex;align-items:center;width:640px}
@@ -97,16 +100,15 @@ input[type=range]{height:30px;width:100%;accent-color:var(--p);margin:2px 0 0}
 </head>
 <body>
 <div id="hd"><div id="bar"><div class="tabs">
-<button class="ib tab" data-s="gambar" aria-label="Gambar" title="Gambar"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M21 16l-5-5-9 10"/></svg></button>
-<button class="ib tab" data-s="teks" aria-label="Teks" title="Teks"><svg viewBox="0 0 24 24"><path d="M5 7V4h14v3M12 4v16M9 20h6"/></svg></button>
-<button class="ib tab" data-s="label" aria-label="Label" title="Label"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg></button>
-<button class="ib tab" data-s="elemen" aria-label="Pilih elemen" title="Pilih elemen"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><circle cx="17" cy="7" r="4"/><path d="M3 21l4-8 4 8z"/></svg></button>
-<button class="ib tab ex" data-s="ekspor" aria-label="Simpan" title="Simpan"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg></button>
-<span class="sep"></span>
+<button class="ib tb tab" data-s="gambar" aria-label="Gambar" title="Gambar"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M21 16l-5-5-9 10"/></svg><span>Gambar</span></button>
+<button class="ib tb tab" data-s="teks" aria-label="Teks" title="Teks"><svg viewBox="0 0 24 24"><path d="M5 7V4h14v3M12 4v16M9 20h6"/></svg><span>Teks</span></button>
+<button class="ib tb tab" data-s="label" aria-label="Label" title="Label"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg><span>Label</span></button>
+<button class="ib tb tab" data-s="elemen" aria-label="Pilih elemen" title="Pilih elemen"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><circle cx="17" cy="7" r="4"/><path d="M3 21l4-8 4 8z"/></svg><span>Elemen</span></button>
+<button class="ib tb tab ex" data-s="ekspor" aria-label="Simpan" title="Simpan"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg><span>Simpan</span></button>
+</div><span class="sep"></span><div class="acts">
 <button class="ib" id="add" aria-label="Tambah elemen acak" title="Tambah elemen acak"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-<button class="ib" id="shuf" aria-label="Acak tata letak" title="Acak tata letak"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="16" cy="16" r="1.2"/></svg></button>
-<button class="ib" id="rest" aria-label="Reset elemen" title="Reset elemen"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></button>
-<span class="sep"></span>
+<button class="ib" id="shuf" aria-label="Mode acak" title="Mode acak"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="16" cy="16" r="1.2"/></svg></button>
+<button class="ib" id="minb" aria-label="Mode minimal" title="Mode minimal"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8h10M7 12h6M7 16h8"/></svg></button>
 <button class="ib" id="dk" aria-label="Mode gelap" title="Mode gelap"></button>
 </div></div>
 <div id="panel"><div id="ptt"></div>
@@ -117,7 +119,6 @@ input[type=range]{height:30px;width:100%;accent-color:var(--p);margin:2px 0 0}
 <div class="chips"><button class="chip on" id="mL">Kanvas terang</button><button class="chip" id="mD">Kanvas gelap</button></div></div>
 <p class="hint">Maksimal 3 foto produk (mis. depan dan belakang), pakai PNG yang background-nya sudah dihapus. Warna tema diambil dari gambar, pilih salah satu:</p>
 <div class="dots" id="dots"></div>
-<div class="row"><span>Pilih warna sendiri</span><input type="color" id="thc" value="#6b4fc9" style="width:44px;height:36px;border:0;background:none;padding:0"></div>
 <h2>Hapus background</h2>
 <div class="chips" id="bgs"><button class="chip on" data-i="0">Foto 1</button><button class="chip" data-i="1">Foto 2</button><button class="chip" data-i="2">Foto 3</button></div>
 <div class="row"><span>Toleransi warna</span></div><input type="range" id="bgt" min="5" max="100" step="1" value="30">
@@ -134,28 +135,25 @@ input[type=range]{height:30px;width:100%;accent-color:var(--p);margin:2px 0 0}
 <textarea data-t="title" rows="2" placeholder="Judul (Enter = baris baru)">Nama Produk Kamu</textarea>
 <textarea data-t="tag" rows="2" placeholder="Tagline">Tagline singkat yang bikin penasaran</textarea>
 <textarea data-t="desc" rows="3" placeholder="Deskripsi">Deskripsi opsional: bahan, ukuran, atau keunggulan produk.</textarea>
-<div class="row"><span>Tampilkan tagline</span><input type="checkbox" class="sw" data-on="tag" checked></div>
-<div class="row"><span>Tampilkan deskripsi</span><input type="checkbox" class="sw" data-on="desc" checked></div>
 </div>
 <div class="sec" id="s-label">
-<div class="row"><span>Label original</span><input type="checkbox" class="sw" data-on="orig" checked></div>
+<p class="hint" style="margin-top:0">Ketuk buat tampil atau sembunyiin:</p>
+<div class="chips" id="qt" style="margin-bottom:8px"></div>
+<p class="hint" style="margin:10px 0 0">Label original</p>
 <input type="text" data-t="orig" value="Original">
-<div class="row"><span>Label kualitas</span><input type="checkbox" class="sw" data-on="qual" checked></div>
+<p class="hint" style="margin:10px 0 0">Label kualitas</p>
 <input type="text" data-t="qual" value="Berkualitas">
-<div class="row"><span>Label varian</span><input type="checkbox" class="sw" data-on="var" checked></div>
 <div class="row"><span>Jumlah varian</span><div class="chips"><button class="btn t sm" id="vm">-</button><button class="btn t sm" id="vp">+</button></div></div>
-<div class="row"><span>Label ukuran</span><input type="checkbox" class="sw" data-on="size" checked></div>
+<p class="hint" style="margin:10px 0 0">Label ukuran</p>
 <input type="text" data-t="size" value="P x L: 20 x 10 cm" placeholder="P x L: panjang x lebar">
-<div class="row"><span>Garis lebar</span><input type="checkbox" class="sw" data-on="dimh"></div>
+<p class="hint" style="margin:10px 0 0">Garis lebar</p>
 <input type="text" data-t="dimh" value="50 cm">
-<div class="row"><span>Garis tinggi</span><input type="checkbox" class="sw" data-on="dimv"></div>
+<p class="hint" style="margin:10px 0 0">Garis tinggi</p>
 <input type="text" data-t="dimv" value="80 cm">
-<div class="row"><span>Bentuk dekor</span><input type="checkbox" class="sw" id="decoOn" checked></div>
 <h2>Watermark</h2>
-<div class="row"><span>Tampilkan</span><input type="checkbox" class="sw" id="wmOn" checked></div>
 <input type="text" id="wmT" placeholder="Teks watermark, mis. @tokolu">
 <div class="row"><label class="btn t sm" for="wmF">Logo</label><input id="wmF" type="file" accept="image/*" hidden><button class="btn t sm" id="wmX">Hapus logo</button></div>
-<div class="row"><span>Opasitas</span></div><input type="range" id="wmO" min="0.1" max="1" step="0.05" value="0.5">
+<div class="row"><span>Opasitas</span></div><input type="range" id="wmO" min="0.1" max="1" step="0.05" value="0.85">
 <p class="hint">Geser watermark di kanvas, atau pilih lewat tab elemen kalau susah dipencet.</p>
 </div>
 <div class="sec" id="s-elemen">
@@ -169,6 +167,7 @@ input[type=range]{height:30px;width:100%;accent-color:var(--p);margin:2px 0 0}
 </div>
 </div>
 </div>
+<div hidden id="hsw"><input type="checkbox" class="sw" data-on="tag" checked><input type="checkbox" class="sw" data-on="desc" checked><input type="checkbox" class="sw" data-on="orig" checked><input type="checkbox" class="sw" data-on="qual" checked><input type="checkbox" class="sw" data-on="var" checked><input type="checkbox" class="sw" data-on="size" checked><input type="checkbox" class="sw" data-on="dimh"><input type="checkbox" class="sw" data-on="dimv"><input type="checkbox" class="sw" id="decoOn" checked><input type="checkbox" class="sw" id="wmOn" checked></div>
 <div id="area">
 <div id="view"><div id="scaler"><div id="stage"><div id="inner"></div></div></div><div id="gl"></div></div>
 <div id="sbar"><b id="sname"></b><label>Ukuran<input type="range" id="rs" min="0.3" max="2.5" step="0.01" value="1"></label><label>Putar<input type="range" id="rr" min="-45" max="45" step="1" value="0"></label><button class="btn t sm" id="rst">Reset</button><button class="btn t sm" id="del" style="display:none">Hapus</button></div>
@@ -179,7 +178,7 @@ input[type=range]{height:30px;width:100%;accent-color:var(--p);margin:2px 0 0}
 const $=s=>document.querySelector(s);
 const root=document.documentElement,stage=$('#stage'),inner=$('#inner'),view=$('#view'),scaler=$('#scaler'),area=$('#area'),panel=$('#panel');
 const H=(h,s,l)=>`hsl(${((h%360)+360)%360} ${s}% ${l}%)`;
-const st={orig:{},bgc:null,bt:0,W:1080,H:1080,LW:1080,LH:1080,ox:0,oy:0,f:1,m:660,h:265,s:60,dark:false,uiDark:false,n:0,sel:null,count:3,k:1,tab:null};
+const st={mode:'min',orig:{},bgc:null,bt:0,W:1080,H:1080,LW:1080,LH:1080,ox:0,oy:0,f:1,m:660,h:265,s:60,dark:false,uiDark:false,n:0,sel:null,count:3,k:1,tab:null};
 const NAMES={deco:'Dekor',shape:'Bentuk',img:'Foto 1',img2:'Foto 2',img3:'Foto 3',title:'Judul',tag:'Tagline',desc:'Deskripsi',orig:'Original',qual:'Kualitas',var:'Varian',wm:'Watermark',size:'Ukuran',dimh:'Garis lebar',dimv:'Garis tinggi'};
 const D=[
 {id:'deco',x:900,y:170,s:1,r:14,on:true},
@@ -194,7 +193,7 @@ const D=[
 {id:'qual',x:830,y:430,s:1,r:5,on:true},
 {id:'var',x:870,y:860,s:1,r:6,on:true},
 {id:'size',x:270,y:830,s:1,r:3,on:true},
-{id:'dimh',x:540,y:930,s:1,r:0,on:false},
+{id:'dimh',x:540,y:850,s:1,r:0,on:false},
 {id:'dimv',x:150,y:640,s:1,r:0,on:false},
 {id:'wm',x:880,y:1038,s:1,r:0,on:false}
 ];
@@ -216,8 +215,8 @@ D.forEach(d=>{const e=document.createElement('div');e.className='el '+(CLS[d.id]
 const get=id=>D.find(d=>d.id===id);
 function place(d){if(d.lock){d.x=d.lx;d.y=d.ly;d.s=d.ls;d.r=d.lr;}const e=els[d.id];e.style.left=d.x+'px';e.style.top=d.y+'px';e.style.display=d.on?'':'none';e.style.transform=`translate(-50%,-50%) rotate(${d.r}deg) scale(${d.s})`;}
 function setText(id,v){const e=els[id];const t=e.querySelector('.title,.tag,.desc,.dml')||e.querySelector('.badge span:last-child');t.textContent=v;}
-document.querySelectorAll('[data-t]').forEach(i=>{const f=()=>{setText(i.dataset.t,i.value);if(i.dataset.t==='title')fitTitle();};i.addEventListener('input',f);f();});
-document.querySelectorAll('[data-on]').forEach(i=>{i.addEventListener('change',()=>{const d=get(i.dataset.on);d.on=i.checked;place(d);});});
+document.querySelectorAll('[data-t]').forEach(i=>{const f=()=>{setText(i.dataset.t,i.value);fitAll();if(st.mode==='min'&&['orig','qual','size'].includes(i.dataset.t))layRow();};i.addEventListener('input',f);f();});
+document.querySelectorAll('[data-on]').forEach(i=>{i.addEventListener('change',()=>{const d=get(i.dataset.on);d.on=i.checked;place(d);fitAll();if(st.mode==='min')layRow();});});
 function cnt(){els.var.querySelector('b').textContent=st.count;}
 $('#vm').onclick=()=>{st.count=Math.max(1,st.count-1);cnt();};
 $('#vp').onclick=()=>{st.count=Math.min(99,st.count+1);cnt();};
@@ -324,7 +323,7 @@ else{add(z*.7,z*.7,z*.15,z*.15,0,c,'14%');add(z*.7,z*.7,z*.15,z*.15,45,c,'14%');
 }
 function addRandom(o){
 o=o||{};
-const id='rnd'+(++st.n),t=o.t||pickOne(SHP),c='var(--'+pickOne(COL)+')',z=o.z||Math.round(rnd(110,280));
+const id='rnd'+(++st.n),t=o.t||pickOne(SHP),c='var(--'+(o.c||pickOne(COL))+')',z=o.z||Math.round(rnd(110,280));
 const e=document.createElement('div');e.className='el';e.dataset.id=id;
 if(t.k){comp(e,t.k,z,c,pickOne(COL.filter(x=>'var(--'+x+')'!==c).map(x=>'var(--'+x+')')));}else if(t.g){e.textContent=t.g;e.style.fontSize=z+'px';e.style.lineHeight='1';e.style.color=c;}
 else{e.style.width=z*t.w+'px';e.style.height=z*(t.v?1.8:t.h)+'px';e.style.borderRadius=t.b;if(t.ring)e.style.border=Math.round(z*.18)+'px solid '+c;else e.style.background=c;}
@@ -336,12 +335,13 @@ place(d);if(!o.q){chips();sel(id);}
 function removeEl(id){els[id].remove();delete els[id];D.splice(D.findIndex(d=>d.id===id),1);const i=DEF.findIndex(d=>d.id===id);if(i>=0)DEF.splice(i,1);delete NAMES[id];}
 const LAY=[{t:[170,325,975],m:660},{t:[780,925,1010],m:380},{t:[130,260,1000],m:650}];
 function shuffle(){
+st.mode='rand';
 const L=pickOne(LAY),m=L.m;
 ['title','tag','desc'].forEach((id,i)=>{const d=get(id);d.x=540+Math.round(rnd(-25,25));d.y=L.t[i];d.r=Math.round(rnd(-3,3));place(d);});
 st.m=m;arrange();
 const cs=[[230,m-210],[850,m-230],[240,m+230],[840,m+240]].sort(()=>Math.random()-.5);
-['orig','qual','var','deco'].forEach((id,i)=>{const d=get(id);d.x=cs[i][0]+Math.round(rnd(-30,30));d.y=Math.max(70,Math.min(1010,cs[i][1]+Math.round(rnd(-30,30))));d.r=Math.round(rnd(-12,12));place(d);});
-{const z=get('size');z.x=200+Math.round(rnd(-20,30));z.y=m+Math.round(rnd(90,120));z.r=Math.round(rnd(-8,8));place(z);}
+['orig','qual','var','deco'].forEach((id,i)=>{const d=get(id);d.x=cs[i][0]+Math.round(rnd(-30,30));d.y=Math.max(70,Math.min(1010,cs[i][1]+Math.round(rnd(-30,30))));d.r=Math.round(rnd(-12,12));d.s=1;place(d);});
+{const z=get('size');z.x=200+Math.round(rnd(-20,30));z.y=m+Math.round(rnd(90,120));z.r=Math.round(rnd(-8,8));z.s=1;place(z);}
 D.filter(d=>d.id.startsWith('rnd')&&!d.auto).forEach(d=>{d.x=Math.round(rnd(100,980));d.y=Math.round(rnd(100,980));d.r=Math.round(rnd(-40,40));place(d);});
 autoDeco(L);syncOn();sel(null);
 }
@@ -369,7 +369,6 @@ st.n=0;st.f=1;st.m=660;arrange();autoDeco(LAY[0]);syncOn();sizeChips();sel(null)
 }
 $('#add').onclick=addRandom;
 $('#shuf').onclick=shuffle;
-$('#rest').onclick=resetAll;
 $('#del').onclick=()=>{if(!st.sel)return;removeEl(st.sel);chips();sel(null);};
 const MOON='<svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>';
 const SUN='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>';
@@ -415,9 +414,35 @@ im.src=src;
 document.querySelectorAll('#bgs .chip').forEach(c=>c.onclick=()=>{st.bt=+c.dataset.i;document.querySelectorAll('#bgs .chip').forEach(z=>z.classList.toggle('on',z===c));});
 $('#bga').onclick=()=>{st.bgc=null;$('#bga').classList.add('on');};
 $('#bgc').oninput=()=>{st.bgc=$('#bgc').value;$('#bga').classList.remove('on');};
-$('#thc').oninput=()=>{const v=parseInt($('#thc').value.slice(1),16),[h,sa]=rgb2hsl(v>>16,(v>>8)&255,v&255);st.h=h;st.s=sa>.15?Math.min(85,Math.max(40,sa*100)):sa*100;applyAll();document.querySelectorAll('#dots .dot').forEach(x=>x.classList.remove('on'));};
 $('#bgr').onclick=()=>removeBg(SL[st.bt]);
 $('#bgb').onclick=()=>{const id=SL[st.bt];if(st.orig[id])putImg(id,st.orig[id]);};
+function layRow(){
+const wm=get('wm');let top=64;
+['title','tag'].forEach(id=>{const d=get(id);if(!d.on)return;const h=els[id].offsetHeight;d.x=540;d.r=0;d.s=1;d.y=top+h/2;top+=h+(id==='title'?14:0);place(d);});
+const dd=get('desc'),dh=els.desc.offsetHeight;
+if(dd.on){dd.x=540;dd.r=0;dd.s=1;dd.y=1050-dh/2;place(dd);}
+const ry=Math.min(945,(dd.on?1050-dh:1050)-62);
+if(wm.on){const w=els.wm.offsetWidth,h=els.wm.offsetHeight;wm.x=60+w/2;wm.y=ry-60-h/2;wm.s=1;wm.r=0;place(wm);}
+const BS={orig:1,qual:1,size:1,var:.55},ids=['orig','qual','size','var'].filter(id=>get(id).on);
+if(!ids.length)return;
+const tot=ids.reduce((a,id)=>a+els[id].offsetWidth*BS[id]+24,-24),kk=Math.min(1,960/tot);
+let cx=60;
+ids.forEach(id=>{const d=get(id),w=els[id].offsetWidth*BS[id]*kk;d.r=0;d.s=+(BS[id]*kk).toFixed(2);d.x=cx+w/2;d.y=ry;cx+=w+24;place(d);});
+}
+function fitText(id,cls,max,lh,lines,min){const t=els[id].querySelector('.'+cls);let f=max;t.style.fontSize=f+'px';while(t.scrollHeight>f*lh*lines+2&&f>min){f-=2;t.style.fontSize=f+'px';}}
+function fitBadge(id){const e=els[id],t=e.querySelector('.badge span:last-child');let f=42;t.style.fontSize=f+'px';while(e.offsetWidth>900&&f>22){f-=2;t.style.fontSize=f+'px';}}
+function fitAll(){fitTitle();fitText('tag','tag',50,1.1,2,32);fitText('desc','desc',36,1.3,3,22);['orig','qual','size'].forEach(fitBadge);}
+function minimal(q){
+st.mode='min';st.f=.85;st.m=620;st.L=LAY[0];
+D.filter(d=>d.auto).forEach(d=>removeEl(d.id));
+['title','tag','desc'].forEach((id,i)=>{const d=get(id);d.x=540;d.y=[165,310,1020][i];d.s=1;d.r=0;place(d);});
+arrange();sizeChips();
+fitAll();layRow();
+const dc=get('deco');dc.s=2.4;dc.r=14;dc.x=1050+st.ox;dc.y=30-st.oy;place(dc);
+addRandom({q:1,t:{w:1,h:1,b:'50%'},x:20-st.ox,y:1060+st.oy,z:520,c:'pc'});
+chips();sel(null);if(!q)toast('Mode minimal aktif');
+}
+$('#minb').onclick=()=>minimal();
 function setLock(id,v){const d=get(id);if(v){d.lx=d.x;d.ly=d.y;d.ls=d.s;d.lr=d.r;}d.lock=v;els[id].classList.toggle('lk',v);if(st.sel===id)sel(id);}
 $('#gd').onchange=()=>{$('#gl').style.display=$('#gd').checked?'block':'none';};$('#gd').onchange();
 function fitTitle(){
@@ -429,7 +454,7 @@ const k=Math.min(1,960/t.scrollWidth);
 if(116*k<100){let f=108;t.style.whiteSpace='normal';t.style.fontSize=f+'px';while(t.scrollHeight>f*2.1&&f>64){f-=4;t.style.fontSize=f+'px';}}
 else t.style.fontSize=Math.floor(116*k)+'px';
 }
-if(document.fonts)document.fonts.ready.then(fitTitle);
+if(document.fonts)document.fonts.ready.then(()=>{fitAll();if(st.mode==='min')layRow();});
 function setSize(W,H,g){
 st.W=W;st.H=H;
 st.LW=W>=H?Math.round(1080*W/H):1080;st.LH=W>=H?1080:Math.round(1080*H/W);
@@ -438,7 +463,7 @@ for(const e of[stage,scaler]){e.style.width=st.LW+'px';e.style.height=st.LH+'px'
 inner.style.left=st.ox+'px';inner.style.top=st.oy+'px';
 $('#szh').textContent='Ukuran hasil '+W+' x '+H+' px.';
 fit();
-if(g)autoDeco(st.L||LAY[0]);
+if(g){if(st.mode==='rand')autoDeco(st.L||LAY[0]);else minimal(1);}
 }
 function cvChips(c){document.querySelectorAll('#cvc .chip').forEach(x=>x.classList.toggle('on',x===c));if(c.id!=='cvx')$('#cvr').style.display='none';}
 document.querySelectorAll('#cvc [data-w]').forEach(c=>c.onclick=()=>{setSize(+c.dataset.w,+c.dataset.h,1);cvChips(c);});
@@ -448,18 +473,18 @@ setSize(1080,1080);
 function syncOn(){document.querySelectorAll('[data-on]').forEach(i=>{const d=get(i.dataset.on);d.on=i.checked;place(d);});}
 function decoVis(){const v=$('#decoOn').checked;D.filter(d=>d.id==='deco'||d.id.startsWith('rnd')).forEach(d=>{d.on=v;place(d);});}
 $('#decoOn').onchange=decoVis;
-autoDeco(LAY[0]);
 syncOn();decoVis();
-const WM={t:'',o:.5,img:'',on:true};
+const WM={t:'',o:.85,img:'',on:true};
 function wmApply(){
 const d=get('wm'),e=els.wm,im=e.querySelector('img');
 e.querySelector('span').textContent=WM.t;
-if(WM.img){im.src=WM.img;im.style.display='block';}else{im.removeAttribute('src');im.style.display='none';}
+if(WM.img){im.onload=()=>{if(st.mode==='min')layRow();};im.src=WM.img;im.style.display='block';}else{im.removeAttribute('src');im.style.display='none';}
 e.style.opacity=WM.o;
-d.on=WM.on&&!!(WM.t||WM.img);place(d);
+d.on=WM.on&&!!(WM.t||WM.img);place(d);if(st.mode==='min')layRow();
 try{localStorage.setItem('wm',JSON.stringify(WM));}catch(_){}
 }
 try{Object.assign(WM,JSON.parse(localStorage.getItem('wm')||'{}'));}catch(_){}
+if(WM.o===.5)WM.o=.85;
 $('#wmT').value=WM.t;$('#wmO').value=WM.o;$('#wmOn').checked=WM.on;
 $('#wmT').oninput=e=>{WM.t=e.target.value;wmApply();};
 $('#wmO').oninput=e=>{WM.o=+e.target.value;wmApply();};
@@ -492,6 +517,20 @@ toast('Tersimpan di Download');
 }
 $('#ePng').onclick=()=>exp('png');
 $('#eJpg').onclick=()=>exp('jpg');
+function syncAll(){
+qtSync();
+document.querySelectorAll('[data-t]').forEach(i=>setText(i.dataset.t,i.value));
+syncOn();decoVis();$('#gd').onchange();fitAll();
+if(st.mode==='min')layRow();
+}
+const QT=[['Original','[data-on=orig]'],['Berkualitas','[data-on=qual]'],['Ukuran','[data-on=size]'],['Varian','[data-on=var]'],['Garis lebar','[data-on=dimh]'],['Garis tinggi','[data-on=dimv]'],['Tagline','[data-on=tag]'],['Deskripsi','[data-on=desc]'],['Dekor','#decoOn'],['Watermark','#wmOn']];
+function qtSync(){document.querySelectorAll('#qt .chip').forEach((c,i)=>c.classList.toggle('on',$(QT[i][1]).checked));}
+QT.forEach(q=>{const c=document.createElement('button');c.className='chip';c.textContent=q[0];c.onclick=()=>{const i=$(q[1]);i.checked=!i.checked;i.dispatchEvent(new Event('change'));qtSync();};$('#qt').appendChild(c);});
+document.querySelectorAll('[data-on],#decoOn,#wmOn').forEach(i=>i.addEventListener('change',qtSync));
+qtSync();
+minimal(1);
+window.addEventListener('load',()=>setTimeout(syncAll,80));
+window.addEventListener('pageshow',e=>{if(e.persisted)syncAll();});
 </script>
 </body>
 </html>
