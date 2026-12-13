@@ -46,6 +46,8 @@ body{font-family:'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--
 .var i{display:block;font-style:normal;font-size:40px;font-weight:600}
 .wm{display:flex;align-items:center;gap:12px;font-size:36px;font-weight:700;color:var(--tx);white-space:nowrap}
 .wm img{max-height:64px;max-width:260px}
+.b3{background:var(--sc);color:var(--onsc)}.b3 .ic{background:var(--onsc);color:var(--sc)}
+.rl{display:block;width:30px;height:18px;border:5px solid currentColor;border-radius:4px}
 .ck{display:block;width:13px;height:25px;border:solid currentColor;border-width:0 6px 6px 0;transform:translateY(-3px) rotate(45deg)}
 .st{display:block;position:relative;width:26px;height:26px}
 .st::before,.st::after{content:"";position:absolute;left:0;top:0;width:100%;height:100%;background:currentColor;border-radius:3px}
@@ -95,6 +97,8 @@ input[type=range]{width:100%;accent-color:var(--p);margin:2px 0 0}
 <div class="chips"><button class="chip on" id="mL">Kanvas terang</button><button class="chip" id="mD">Kanvas gelap</button></div></div>
 <p class="hint">Pakai PNG yang background-nya sudah dihapus. Warna tema diambil dari gambar, pilih salah satu:</p>
 <div class="dots" id="dots"></div>
+<h2>Ukuran produk</h2>
+<div class="chips" id="szc"><button class="chip" data-f="0.6">Kecil</button><button class="chip" data-f="0.8">Sedang</button><button class="chip on" data-f="1">Besar</button></div>
 </div>
 <div class="sec" id="s-teks">
 <input type="text" data-t="title" value="Nama Produk Kamu" placeholder="Judul">
@@ -110,6 +114,8 @@ input[type=range]{width:100%;accent-color:var(--p);margin:2px 0 0}
 <input type="text" data-t="qual" value="Berkualitas">
 <div class="row"><span>Label varian</span><input type="checkbox" class="sw" data-on="var" checked></div>
 <div class="row"><span>Jumlah varian</span><div class="chips"><button class="btn t sm" id="vm">-</button><button class="btn t sm" id="vp">+</button></div></div>
+<div class="row"><span>Label ukuran</span><input type="checkbox" class="sw" data-on="size" checked></div>
+<input type="text" data-t="size" value="P x L: 20 x 10 cm" placeholder="P x L: panjang x lebar">
 <div class="row"><span>Bentuk dekor</span><input type="checkbox" class="sw" id="decoOn" checked></div>
 <h2>Watermark</h2>
 <div class="row"><span>Tampilkan</span><input type="checkbox" class="sw" id="wmOn" checked></div>
@@ -138,7 +144,7 @@ const $=s=>document.querySelector(s);
 const root=document.documentElement,stage=$('#stage'),view=$('#view'),scaler=$('#scaler'),area=$('#area'),panel=$('#panel');
 const H=(h,s,l)=>`hsl(${((h%360)+360)%360} ${s}% ${l}%)`;
 const st={h:265,s:60,dark:false,uiDark:false,n:0,sel:null,count:3,k:1,tab:null};
-const NAMES={deco:'Dekor',shape:'Bentuk',img:'Gambar',title:'Judul',tag:'Tagline',desc:'Deskripsi',orig:'Original',qual:'Kualitas',var:'Varian',wm:'Watermark'};
+const NAMES={deco:'Dekor',shape:'Bentuk',img:'Gambar',title:'Judul',tag:'Tagline',desc:'Deskripsi',orig:'Original',qual:'Kualitas',var:'Varian',wm:'Watermark',size:'Ukuran'};
 const D=[
 {id:'deco',x:900,y:170,s:1,r:14,on:true},
 {id:'shape',x:540,y:670,s:1,r:0,on:true},
@@ -149,6 +155,7 @@ const D=[
 {id:'orig',x:250,y:470,s:1,r:-6,on:true},
 {id:'qual',x:830,y:430,s:1,r:5,on:true},
 {id:'var',x:870,y:860,s:1,r:6,on:true},
+{id:'size',x:270,y:830,s:1,r:3,on:true},
 {id:'wm',x:880,y:1038,s:1,r:0,on:false}
 ];
 const DEF=JSON.parse(JSON.stringify(D));
@@ -158,6 +165,7 @@ title:'<div class="title"></div>',tag:'<div class="tag"></div>',desc:'<div class
 orig:'<div class="badge b1"><span class="ic"><i class="ck"></i></span><span></span></div>',
 qual:'<div class="badge b2"><span class="ic"><i class="st"></i></span><span></span></div>',
 var:'<div class="var"><b></b><i>Varian</i></div>',
+size:'<div class="badge b3"><span class="ic"><i class="rl"></i></span><span></span></div>',
 wm:'<div class="wm"><img alt="" style="display:none"><span></span></div>'
 };
 const CLS={deco:'deco',shape:'shape'};
@@ -271,6 +279,7 @@ const L=pickOne(LAY),m=L.m;
 ['shape','img'].forEach(id=>{const d=get(id);d.x=540+Math.round(rnd(-20,20));d.y=m;d.r=0;place(d);});
 const cs=[[230,m-210],[850,m-230],[240,m+230],[840,m+240]].sort(()=>Math.random()-.5);
 ['orig','qual','var','deco'].forEach((id,i)=>{const d=get(id);d.x=cs[i][0]+Math.round(rnd(-30,30));d.y=Math.max(70,Math.min(1010,cs[i][1]+Math.round(rnd(-30,30))));d.r=Math.round(rnd(-12,12));place(d);});
+{const z=get('size');z.x=200+Math.round(rnd(-20,30));z.y=m+Math.round(rnd(90,120));z.r=Math.round(rnd(-8,8));place(z);}
 D.filter(d=>d.id.startsWith('rnd')&&!d.auto).forEach(d=>{d.x=Math.round(rnd(100,980));d.y=Math.round(rnd(100,980));d.r=Math.round(rnd(-40,40));place(d);});
 autoDeco(L);syncOn();sel(null);
 }
@@ -292,7 +301,7 @@ chips();
 function resetAll(){
 D.filter(d=>d.id.startsWith('rnd')).forEach(d=>removeEl(d.id));
 DEF.forEach(o=>{const d=get(o.id);if(!d)return;d.x=o.x;d.y=o.y;d.s=o.s;d.r=o.r;place(d);});
-st.n=0;autoDeco(LAY[0]);syncOn();sel(null);toast('Elemen direset');
+st.n=0;autoDeco(LAY[0]);syncOn();sizeChips();sel(null);toast('Elemen direset');
 }
 $('#add').onclick=addRandom;
 $('#shuf').onclick=shuffle;
@@ -304,6 +313,8 @@ function dkIcon(){$('#dk').innerHTML=st.uiDark?SUN:MOON;}
 $('#dk').onclick=()=>{st.uiDark=!st.uiDark;uiTheme();dkIcon();try{localStorage.setItem('ud',st.uiDark?'1':'0');}catch(_){}};
 dkIcon();
 D.forEach(place);
+function sizeChips(){const f=get('img').s;document.querySelectorAll('#szc .chip').forEach(c=>c.classList.toggle('on',Math.abs(+c.dataset.f-f)<.01));}
+document.querySelectorAll('#szc .chip').forEach(c=>c.onclick=()=>{const f=+c.dataset.f;get('img').s=f;get('shape').s=f;place(get('img'));place(get('shape'));sizeChips();if(st.sel==='img'||st.sel==='shape')sel(st.sel);});
 function syncOn(){document.querySelectorAll('[data-on]').forEach(i=>{const d=get(i.dataset.on);d.on=i.checked;place(d);});}
 function decoVis(){const v=$('#decoOn').checked;D.filter(d=>d.id==='deco'||d.id.startsWith('rnd')).forEach(d=>{d.on=v;place(d);});}
 $('#decoOn').onchange=decoVis;
