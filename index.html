@@ -100,6 +100,7 @@ input[type=range]{width:100%;accent-color:var(--p);margin:2px 0 0}
 <input type="text" data-t="title" value="Nama Produk Kamu" placeholder="Judul">
 <input type="text" data-t="tag" value="Tagline singkat yang bikin penasaran" placeholder="Tagline">
 <input type="text" data-t="desc" value="Deskripsi opsional: bahan, ukuran, atau keunggulan produk." placeholder="Deskripsi">
+<div class="row"><span>Tampilkan tagline</span><input type="checkbox" class="sw" data-on="tag" checked></div>
 <div class="row"><span>Tampilkan deskripsi</span><input type="checkbox" class="sw" data-on="desc" checked></div>
 </div>
 <div class="sec" id="s-label">
@@ -109,7 +110,7 @@ input[type=range]{width:100%;accent-color:var(--p);margin:2px 0 0}
 <input type="text" data-t="qual" value="Berkualitas">
 <div class="row"><span>Label varian</span><input type="checkbox" class="sw" data-on="var" checked></div>
 <div class="row"><span>Jumlah varian</span><div class="chips"><button class="btn t sm" id="vm">-</button><button class="btn t sm" id="vp">+</button></div></div>
-<div class="row"><span>Bentuk dekor</span><input type="checkbox" class="sw" data-on="deco" checked></div>
+<div class="row"><span>Bentuk dekor</span><input type="checkbox" class="sw" id="decoOn" checked></div>
 <h2>Watermark</h2>
 <div class="row"><span>Tampilkan</span><input type="checkbox" class="sw" id="wmOn" checked></div>
 <input type="text" id="wmT" placeholder="Teks watermark, mis. @tokolu">
@@ -258,7 +259,7 @@ const e=document.createElement('div');e.className='el';e.dataset.id=id;
 if(t.k){comp(e,t.k,z,c,pickOne(COL.filter(x=>'var(--'+x+')'!==c).map(x=>'var(--'+x+')')));}else if(t.g){e.textContent=t.g;e.style.fontSize=z+'px';e.style.lineHeight='1';e.style.color=c;}
 else{e.style.width=z*t.w+'px';e.style.height=z*(t.v?1.8:t.h)+'px';e.style.borderRadius=t.b;if(t.ring)e.style.border=Math.round(z*.18)+'px solid '+c;else e.style.background=c;}
 stage.insertBefore(e,els.img);els[id]=e;
-const d={id,auto:!!o.q,x:o.x!==undefined?o.x:Math.round(rnd(120,960)),y:o.y!==undefined?o.y:Math.round(rnd(120,960)),s:1,r:Math.round(rnd(-40,40)),on:true};
+const d={id,auto:!!o.q,x:o.x!==undefined?o.x:Math.round(rnd(120,960)),y:o.y!==undefined?o.y:Math.round(rnd(120,960)),s:1,r:Math.round(rnd(-40,40)),on:o.q?$('#decoOn').checked:true};
 D.push(d);DEF.push(JSON.parse(JSON.stringify(d)));NAMES[id]='Acak '+st.n;
 place(d);if(!o.q){chips();sel(id);}
 }
@@ -271,8 +272,7 @@ const L=pickOne(LAY),m=L.m;
 const cs=[[230,m-210],[850,m-230],[240,m+230],[840,m+240]].sort(()=>Math.random()-.5);
 ['orig','qual','var','deco'].forEach((id,i)=>{const d=get(id);d.x=cs[i][0]+Math.round(rnd(-30,30));d.y=Math.max(70,Math.min(1010,cs[i][1]+Math.round(rnd(-30,30))));d.r=Math.round(rnd(-12,12));place(d);});
 D.filter(d=>d.id.startsWith('rnd')&&!d.auto).forEach(d=>{d.x=Math.round(rnd(100,980));d.y=Math.round(rnd(100,980));d.r=Math.round(rnd(-40,40));place(d);});
-autoDeco(L);
-sel(null);
+autoDeco(L);syncOn();sel(null);
 }
 function autoDeco(L){
 D.filter(d=>d.auto).forEach(d=>removeEl(d.id));
@@ -292,7 +292,7 @@ chips();
 function resetAll(){
 D.filter(d=>d.id.startsWith('rnd')).forEach(d=>removeEl(d.id));
 DEF.forEach(o=>{const d=get(o.id);if(!d)return;d.x=o.x;d.y=o.y;d.s=o.s;d.r=o.r;place(d);});
-st.n=0;autoDeco(LAY[0]);sel(null);toast('Elemen direset');
+st.n=0;autoDeco(LAY[0]);syncOn();sel(null);toast('Elemen direset');
 }
 $('#add').onclick=addRandom;
 $('#shuf').onclick=shuffle;
@@ -304,7 +304,11 @@ function dkIcon(){$('#dk').innerHTML=st.uiDark?SUN:MOON;}
 $('#dk').onclick=()=>{st.uiDark=!st.uiDark;uiTheme();dkIcon();try{localStorage.setItem('ud',st.uiDark?'1':'0');}catch(_){}};
 dkIcon();
 D.forEach(place);
+function syncOn(){document.querySelectorAll('[data-on]').forEach(i=>{const d=get(i.dataset.on);d.on=i.checked;place(d);});}
+function decoVis(){const v=$('#decoOn').checked;D.filter(d=>d.id==='deco'||d.id.startsWith('rnd')).forEach(d=>{d.on=v;place(d);});}
+$('#decoOn').onchange=decoVis;
 autoDeco(LAY[0]);
+syncOn();decoVis();
 const WM={t:'',o:.5,img:'',on:true};
 function wmApply(){
 const d=get('wm'),e=els.wm,im=e.querySelector('img');
