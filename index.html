@@ -117,10 +117,12 @@ input[type=range]{height:30px;width:100%;accent-color:var(--p);margin:2px 0 0}
 <div class="chips"><button class="chip on" id="mL">Kanvas terang</button><button class="chip" id="mD">Kanvas gelap</button></div></div>
 <p class="hint">Maksimal 3 foto produk (mis. depan dan belakang), pakai PNG yang background-nya sudah dihapus. Warna tema diambil dari gambar, pilih salah satu:</p>
 <div class="dots" id="dots"></div>
+<div class="row"><span>Pilih warna sendiri</span><input type="color" id="thc" value="#6b4fc9" style="width:44px;height:36px;border:0;background:none;padding:0"></div>
 <h2>Hapus background</h2>
 <div class="chips" id="bgs"><button class="chip on" data-i="0">Foto 1</button><button class="chip" data-i="1">Foto 2</button><button class="chip" data-i="2">Foto 3</button></div>
 <div class="row"><span>Toleransi warna</span></div><input type="range" id="bgt" min="5" max="100" step="1" value="30">
 <div class="row"><span>Warna latar</span><div class="chips" style="align-items:center"><button class="chip on" id="bga">Auto</button><input type="color" id="bgc" value="#ffffff" style="width:44px;height:36px;border:0;background:none;padding:0"></div></div>
+<div class="row"><span>Hapus juga area dalam</span><input type="checkbox" class="sw" id="bgi"></div>
 <div class="row"><button class="btn sm" id="bgr" style="flex:1">Hapus BG</button><button class="btn t sm" id="bgb" style="flex:1">Balikin</button></div>
 <h2>Ukuran kanvas</h2>
 <div class="chips" id="cvc"><button class="chip on" data-w="1080" data-h="1080">1:1</button><button class="chip" data-w="1920" data-h="1080">16:9</button><button class="chip" data-w="1440" data-h="1080">4:3</button><button class="chip" id="cvx">Custom</button></div>
@@ -397,6 +399,7 @@ while(q.length){const i=q.pop(),px=i%w;if(px>0)push(i-1);if(px<w-1)push(i+1);if(
 const fr=[];
 for(let i=0;i<w*h;i++)if(!seen[i]){const px=i%w;if((px>0&&seen[i-1])||(px<w-1&&seen[i+1])||(i>=w&&seen[i-w])||(i<w*(h-1)&&seen[i+w])){if(dist(i*4)<=T2*2.5)fr.push(i);}}
 fr.forEach(i=>seen[i]=1);
+if($('#bgi').checked)for(let i=0;i<w*h;i++)if(!seen[i]&&dist(i*4)<=T2)seen[i]=1;
 let x0=w,y0=h,x1=-1,y1=-1;
 for(let i=0;i<w*h;i++){if(seen[i])a[i*4+3]=0;else{const px=i%w,py=(i-px)/w;if(px<x0)x0=px;if(px>x1)x1=px;if(py<y0)y0=py;if(py>y1)y1=py;}}
 if(x1<x0){toast('Semua area kehapus, turunin toleransi');return;}
@@ -412,6 +415,7 @@ im.src=src;
 document.querySelectorAll('#bgs .chip').forEach(c=>c.onclick=()=>{st.bt=+c.dataset.i;document.querySelectorAll('#bgs .chip').forEach(z=>z.classList.toggle('on',z===c));});
 $('#bga').onclick=()=>{st.bgc=null;$('#bga').classList.add('on');};
 $('#bgc').oninput=()=>{st.bgc=$('#bgc').value;$('#bga').classList.remove('on');};
+$('#thc').oninput=()=>{const v=parseInt($('#thc').value.slice(1),16),[h,sa]=rgb2hsl(v>>16,(v>>8)&255,v&255);st.h=h;st.s=sa>.15?Math.min(85,Math.max(40,sa*100)):sa*100;applyAll();document.querySelectorAll('#dots .dot').forEach(x=>x.classList.remove('on'));};
 $('#bgr').onclick=()=>removeBg(SL[st.bt]);
 $('#bgb').onclick=()=>{const id=SL[st.bt];if(st.orig[id])putImg(id,st.orig[id]);};
 function setLock(id,v){const d=get(id);if(v){d.lx=d.x;d.ly=d.y;d.ls=d.s;d.lr=d.r;}d.lock=v;els[id].classList.toggle('lk',v);if(st.sel===id)sel(id);}
