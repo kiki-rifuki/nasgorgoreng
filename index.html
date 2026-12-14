@@ -455,13 +455,26 @@ $('#minb').onclick=()=>minimal();
 function setLock(id,v){const d=get(id);if(v){d.lx=d.x;d.ly=d.y;d.ls=d.s;d.lr=d.r;}d.lock=v;els[id].classList.toggle('lk',v);if(st.sel===id)sel(id);}
 $('#gd').onchange=()=>{$('#gl').style.display=$('#gd').checked?'block':'none';};$('#gd').onchange();
 function fitTitle(){
-const t=els.title.querySelector('.title');
-t.style.fontSize='116px';
-if(t.textContent.includes('\n')){t.style.whiteSpace='pre';t.style.fontSize=Math.max(48,Math.floor(116*Math.min(1,960/t.scrollWidth)))+'px';return;}
+const t=els.title.querySelector('.title'),raw=$('[data-t="title"]').value;
+const mw=()=>{t.style.width='max-content';const w=t.offsetWidth;t.style.width='';return w;};
+const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const two=(a,b)=>{t.innerHTML=esc(a)+'<span style="display:block;font-size:.7em">'+esc(b)+'</span>';};
+t.textContent=raw;t.style.fontSize='116px';
+const nl=raw.indexOf('\n');
+if(nl>=0){two(raw.slice(0,nl),raw.slice(nl+1));t.style.whiteSpace='pre';t.style.fontSize=Math.max(48,Math.floor(116*Math.min(1,960/mw())))+'px';return;}
 t.style.whiteSpace='nowrap';
-const k=Math.min(1,960/t.scrollWidth);
-if(116*k<100){let f=108;t.style.whiteSpace='normal';t.style.fontSize=f+'px';while(t.scrollHeight>f*2.1&&f>64){f-=4;t.style.fontSize=f+'px';}}
-else t.style.fontSize=Math.floor(116*k)+'px';
+const k=Math.min(1,960/mw());
+if(116*k>=100){t.style.fontSize=Math.floor(116*k)+'px';return;}
+const w=raw.trim().split(/\s+/);
+if(w.length>1){
+let bi=1,bw=1e9;
+for(let i=1;i<w.length;i++){two(w.slice(0,i).join(' '),w.slice(i).join(' '));const x=mw();if(x<bw){bw=x;bi=i;}}
+const f=Math.floor(116*Math.min(1,960/bw));
+if(f>=56){two(w.slice(0,bi).join(' '),w.slice(bi).join(' '));t.style.fontSize=f+'px';return;}
+}
+t.textContent=raw;t.style.whiteSpace='normal';
+let g=108;t.style.fontSize=g+'px';
+while(t.scrollHeight>g*2.1&&g>48){g-=4;t.style.fontSize=g+'px';}
 }
 if(document.fonts)document.fonts.ready.then(()=>{fitAll();if(st.mode==='min')layRow();});
 function setSize(W,H,g){
