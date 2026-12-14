@@ -150,7 +150,7 @@ input[type=range]{height:30px;width:100%;accent-color:var(--p);margin:2px 0 0}
 <h2>Watermark</h2>
 <input type="text" id="wmT" placeholder="Teks watermark, mis. @tokolu">
 <div class="row"><label class="btn t sm" for="wmF">Logo</label><input id="wmF" type="file" accept="image/*" hidden><button class="btn t sm" id="wmX">Hapus logo</button></div>
-<div class="row"><span>Opasitas</span></div><input type="range" id="wmO" min="0.1" max="1" step="0.05" value="0.85">
+<div class="row"><span>Opasitas</span></div><input type="range" id="wmO" min="0.1" max="1" step="0.05" value="0.4">
 <p class="hint">Geser watermark di kanvas, atau pilih lewat tab elemen kalau susah dipencet.</p>
 </div>
 <div class="sec" id="s-elemen">
@@ -432,12 +432,12 @@ const tot=its.reduce((a,t)=>a+t.w+GP,-GP),k=Math.min(1,av/tot),rows=[];
 if(its.length&&k>=.75)rows.push({k,w:tot*k,h:Math.max(...its.map(t=>t.h))*k,it:its});
 else{let cur=null;its.forEach(t=>{if(!cur||cur.w+GP+t.w>av){cur={k:1,w:-GP,h:0,it:[]};rows.push(cur);}cur.it.push(t);cur.w+=t.w+GP;cur.h=Math.max(cur.h,t.h);});}
 for(let i=rows.length-1;i>=0;i--){const r=rows[i];let x=60;r.cy=y-r.h/2;r.it.forEach(t=>{const d=get(t.id),s=Math.min(r.k,av/t.w);d.r=0;d.s=+s.toFixed(2);d.x=x+t.w*s/2;d.y=r.cy;x+=t.w*s+GP*r.k;place(d);});ft=Math.min(ft,y-r.h);y-=r.h+G;}
-if(wm.on){const w=els.wm.offsetWidth,h=els.wm.offsetHeight,r=rows.slice().reverse().find(q=>av-q.w-GP>=w);wm.s=1;wm.r=0;wm.x=1020-w/2;if(r)wm.y=r.cy;else{wm.y=y-h/2;ft=Math.min(ft,y-h);}place(wm);}
 const zt=top+16,zb=Math.min(ft-8,B);
 const ld=SL.filter(id=>els[id].querySelector('img')),n=ld.length;
 const need=n?Math.max(...ld.map((id,i)=>els[id].offsetHeight*POS[n][i][2])):els.img.offsetHeight;
 const nm=Math.round((zt+zb)/2),cp=+Math.max(.2,Math.min(1,(zb-zt)/(need||1))).toFixed(2);
 if(st.ready&&(Math.abs(nm-st.m)>1||cp!==st.cap)){st.m=nm;st.cap=cp;arrange();}
+if(wm.on){const h=els.wm.offsetHeight;wm.s=1;wm.r=0;wm.x=540;wm.y=nm+need*Math.min(st.f,cp)/2-h/2-36;place(wm);}
 }
 function fitText(id,cls,max,lh,lines,min){const t=els[id].querySelector('.'+cls);let f=max;t.style.fontSize=f+'px';while(t.scrollHeight>f*lh*lines+2&&f>min){f-=2;t.style.fontSize=f+'px';}}
 function fitBadge(id){const e=els[id],t=e.querySelector('.badge span:last-child');let f=40;t.style.fontSize=f+'px';while(e.offsetWidth>900&&f>22){f-=2;t.style.fontSize=f+'px';}}
@@ -496,7 +496,7 @@ function syncOn(){document.querySelectorAll('[data-on]').forEach(i=>{const d=get
 function decoVis(){const v=$('#decoOn').checked;D.filter(d=>d.id==='deco'||d.id.startsWith('rnd')).forEach(d=>{d.on=v;place(d);});}
 $('#decoOn').onchange=decoVis;
 syncOn();decoVis();
-const WM={t:'',o:.85,img:'',on:true};
+const WM={t:'',o:.4,img:'',on:true,v:2};
 function wmApply(){
 const d=get('wm'),e=els.wm,im=e.querySelector('img');
 e.querySelector('span').textContent=WM.t;
@@ -505,7 +505,7 @@ e.style.opacity=WM.o;
 d.on=WM.on&&!!(WM.t||WM.img);place(d);if(st.mode==='min')layRow();
 try{localStorage.setItem('wm',JSON.stringify(WM));}catch(_){}
 }
-try{Object.assign(WM,JSON.parse(localStorage.getItem('wm')||'{}'));}catch(_){}
+try{const sv=JSON.parse(localStorage.getItem('wm')||'{}');if(sv.v!==2)delete sv.o;Object.assign(WM,sv,{v:2});}catch(_){}
 if(WM.o===.5)WM.o=.85;
 $('#wmT').value=WM.t;$('#wmO').value=WM.o;$('#wmOn').checked=WM.on;
 $('#wmT').oninput=e=>{WM.t=e.target.value;wmApply();};
