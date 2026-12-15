@@ -36,7 +36,7 @@ body{font-family:'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--
 .el.sel{outline:8px dashed var(--p);outline-offset:14px}
 .exporting .el.sel{outline:none}
 .exporting .ph{display:none}
-.shape{width:680px;height:680px;background:var(--pc);border-radius:58% 42% 55% 45%/48% 56% 44% 52%}
+.shape{width:680px;height:680px;background:var(--bl);border-radius:58% 42% 55% 45%/48% 56% 44% 52%}
 .deco{width:200px;height:200px;background:var(--tc);border-radius:64px}
 .ph{width:460px;height:460px;border:6px dashed var(--p);border-radius:70px;display:flex;align-items:center;justify-content:center;color:var(--p);font-size:44px;font-weight:600;text-align:center;padding:40px}
 .title{width:960px;font-size:116px;font-weight:800;line-height:1;letter-spacing:-3px;color:var(--tx)}
@@ -51,13 +51,10 @@ body{font-family:'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--
 .b4{background:var(--pc);color:var(--onpc)}.b4 .ic{background:var(--onpc);color:var(--pc)}
 .vr{display:block;width:11px;height:11px;margin:0 15px 15px 0;border-radius:3px;background:currentColor;box-shadow:15px 0 currentColor,0 15px currentColor,15px 15px currentColor}
 .wg{display:block;width:16px;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:22px solid currentColor}
-.dmh{display:flex;align-items:center;width:640px}
-.dmv{display:flex;flex-direction:column;align-items:center;height:560px}
+.dmh{display:flex;align-items:center;justify-content:center;width:640px}
 .dmh .ln{flex:1;height:6px;background:var(--tx)}
-.dmv .ln{flex:1;width:6px;background:var(--tx)}
 .dmh .cap{width:6px;height:44px;background:var(--tx)}
-.dmv .cap{height:6px;width:44px;background:var(--tx)}
-.dml{background:var(--pc);color:var(--onpc);font-size:40px;font-weight:700;padding:6px 22px;border-radius:999px;white-space:nowrap;margin:8px}
+.dml{background:var(--tx);color:var(--bg);font-size:40px;font-weight:700;padding:6px 22px;border-radius:999px;white-space:nowrap;margin:8px}
 .ck{display:block;width:13px;height:25px;border:solid currentColor;border-width:0 6px 6px 0;transform:translateY(-3px) rotate(45deg)}
 .st{display:block;position:relative;width:26px;height:26px}
 .st::before,.st::after{content:"";position:absolute;left:0;top:0;width:100%;height:100%;background:currentColor;border-radius:3px}
@@ -68,8 +65,9 @@ body{font-family:'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--
 .el.lk.sel{outline-style:solid}
 #gl{position:absolute;inset:0;pointer-events:none;display:none;z-index:3;background:linear-gradient(90deg,transparent calc(50% - 1px),#ff2d7a calc(50% - 1px),#ff2d7a calc(50% + 1px),transparent calc(50% + 1px)),linear-gradient(0deg,transparent calc(50% - 1px),#ff2d7a calc(50% - 1px),#ff2d7a calc(50% + 1px),transparent calc(50% + 1px)),linear-gradient(90deg,rgba(255,45,122,.4) 1px,transparent 1px) 0 0/33.333% 100%,linear-gradient(0deg,rgba(255,45,122,.4) 1px,transparent 1px) 0 0/100% 33.333%}
 #gl::after{content:"";position:absolute;inset:5.5%;border:1px dashed rgba(255,45,122,.8)}
-#sbar{position:absolute;left:12px;right:12px;bottom:12px;background:var(--sf);border-radius:24px;padding:10px 14px;display:none;align-items:center;gap:12px;box-shadow:0 4px 16px rgba(0,0,0,.15);z-index:2}
+#sbar{position:absolute;left:12px;right:12px;bottom:12px;background:var(--sf);border-radius:24px;padding:10px 14px;display:none;flex-wrap:wrap;align-items:center;gap:12px;box-shadow:0 4px 16px rgba(0,0,0,.15);z-index:2}
 #sbar.show{display:flex}
+#dt{display:none;flex:1 0 100%}
 #sbar b{font-size:15px;min-width:64px}
 #sbar label{flex:1;font-size:12px;color:var(--tx2);display:block}
 h2{margin:8px 0;font-size:18px;font-weight:700}
@@ -144,10 +142,8 @@ input[type=range]{height:30px;width:100%;accent-color:var(--p);margin:2px 0 0}
 <div class="row"><span>Jumlah varian</span><div class="chips"><button class="btn t sm" id="vm">-</button><button class="btn t sm" id="vp">+</button></div></div>
 <p class="hint" style="margin:10px 0 0">Label berat</p>
 <input type="text" data-t="size" value="120 gram" placeholder="mis. 120 gram">
-<p class="hint" style="margin:10px 0 0">Garis lebar</p>
-<input type="text" data-t="dimh" value="50 cm">
-<p class="hint" style="margin:10px 0 0">Garis tinggi</p>
-<input type="text" data-t="dimv" value="80 cm">
+<p class="hint" style="margin:10px 0 0">Garis ukuran</p>
+<button class="btn t sm" id="addLn">+ Tambah garis</button>
 <h2>Watermark</h2>
 <input type="text" id="wmT" placeholder="Teks watermark, mis. @tokolu">
 <div class="row"><label class="btn t sm" for="wmF">Logo</label><input id="wmF" type="file" accept="image/*" hidden><button class="btn t sm" id="wmX">Hapus logo</button></div>
@@ -165,10 +161,10 @@ input[type=range]{height:30px;width:100%;accent-color:var(--p);margin:2px 0 0}
 </div>
 </div>
 </div>
-<div hidden id="hsw"><input type="checkbox" class="sw" data-on="tag"><input type="checkbox" class="sw" data-on="orig" checked><input type="checkbox" class="sw" data-on="qual" checked><input type="checkbox" class="sw" data-on="var" checked><input type="checkbox" class="sw" data-on="size" checked><input type="checkbox" class="sw" data-on="dimh"><input type="checkbox" class="sw" data-on="dimv"><input type="checkbox" class="sw" id="decoOn"><input type="checkbox" class="sw" id="wmOn" checked></div>
+<div hidden id="hsw"><input type="checkbox" class="sw" data-on="tag"><input type="checkbox" class="sw" data-on="orig" checked><input type="checkbox" class="sw" data-on="qual" checked><input type="checkbox" class="sw" data-on="var" checked><input type="checkbox" class="sw" data-on="size" checked><input type="checkbox" class="sw" id="decoOn"><input type="checkbox" class="sw" id="wmOn" checked></div>
 <div id="area">
 <div id="view"><div id="scaler"><div id="stage"><div id="inner"></div></div></div><div id="gl"></div></div>
-<div id="sbar"><b id="sname"></b><label>Ukuran<input type="range" id="rs" min="0.3" max="2.5" step="0.01" value="1"></label><label>Putar<input type="range" id="rr" min="-45" max="45" step="1" value="0"></label><button class="btn t sm" id="rst">Reset</button><button class="btn t sm" id="del" style="display:none">Hapus</button></div>
+<div id="sbar"><b id="sname"></b><label id="rsw">Ukuran<input type="range" id="rs" min="0.3" max="2.5" step="0.01" value="1"></label><label id="rrw">Putar<input type="range" id="rr" min="-45" max="45" step="1" value="0"></label><label id="rlw" style="display:none">Panjang<input type="range" id="rl" min="200" max="1000" step="1" value="640"></label><button class="btn t sm" id="rst">Reset</button><button class="btn t sm" id="del" style="display:none">Hapus</button><input type="text" id="dt" placeholder="Teks garis, mis. 10 cm"></div>
 </div>
 <div id="toast"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -177,7 +173,7 @@ const $=s=>document.querySelector(s);
 const root=document.documentElement,stage=$('#stage'),inner=$('#inner'),view=$('#view'),scaler=$('#scaler'),area=$('#area'),panel=$('#panel');
 const H=(h,s,l)=>`hsl(${((h%360)+360)%360} ${s}% ${l}%)`;
 const st={mode:'min',orig:{},bgc:null,bt:0,W:1080,H:1080,LW:1080,LH:1080,ox:0,oy:0,f:1,m:660,h:265,s:60,dark:false,uiDark:false,n:0,sel:null,count:3,k:1,tab:null};
-const NAMES={deco:'Dekor',shape:'Bentuk',img:'Foto 1',img2:'Foto 2',img3:'Foto 3',title:'Judul',tag:'Tagline',orig:'Original',qual:'Kualitas',var:'Varian',wm:'Watermark',size:'Berat',dimh:'Garis lebar',dimv:'Garis tinggi'};
+const NAMES={deco:'Dekor',shape:'Bentuk',img:'Foto 1',img2:'Foto 2',img3:'Foto 3',title:'Judul',tag:'Tagline',orig:'Original',qual:'Kualitas',var:'Varian',wm:'Watermark',size:'Berat'};
 const D=[
 {id:'deco',x:900,y:170,s:1,r:14,on:true},
 {id:'shape',x:540,y:670,s:1,r:0,on:true},
@@ -190,8 +186,6 @@ const D=[
 {id:'qual',x:830,y:430,s:1,r:5,on:true},
 {id:'var',x:870,y:860,s:1,r:6,on:true},
 {id:'size',x:270,y:830,s:1,r:3,on:true},
-{id:'dimh',x:540,y:850,s:1,r:0,on:false},
-{id:'dimv',x:150,y:640,s:1,r:0,on:false},
 {id:'wm',x:880,y:1038,s:1,r:0,on:false}
 ];
 const DEF=JSON.parse(JSON.stringify(D));
@@ -202,8 +196,7 @@ orig:'<div class="badge b1"><span class="ic"><i class="ck"></i></span><span></sp
 qual:'<div class="badge b2"><span class="ic"><i class="st"></i></span><span></span></div>',
 var:'<div class="badge b4"><span class="ic"><i class="vr"></i></span><span></span></div>',
 size:'<div class="badge b3"><span class="ic"><i class="wg"></i></span><span></span></div>',
-dimh:'<div class="dmh"><i class="cap"></i><i class="ln"></i><b class="dml"></b><i class="ln"></i><i class="cap"></i></div>',
-dimv:'<div class="dmv"><i class="cap"></i><i class="ln"></i><b class="dml"></b><i class="ln"></i><i class="cap"></i></div>',
+ln:'<div class="dmh"><i class="cap"></i><i class="ln"></i><b class="dml"></b><i class="ln"></i><i class="cap"></i></div>',
 wm:'<div class="wm"><img alt="" style="display:none"><span></span></div>'
 };
 const CLS={deco:'deco',shape:'shape'};
@@ -212,7 +205,7 @@ D.forEach(d=>{const e=document.createElement('div');e.className='el '+(CLS[d.id]
 const get=id=>D.find(d=>d.id===id);
 const SL=['img','img2','img3'];
 const POS={1:[[0,0,1,0]],2:[[-170,0,.68,-5],[170,0,.68,6]],3:[[0,0,.82,0],[-235,25,.6,-8],[235,25,.6,8]]};
-function place(d){if(d.lock){d.x=d.lx;d.y=d.ly;d.s=d.ls;d.r=d.lr;}const e=els[d.id];e.style.left=d.x+'px';e.style.top=d.y+'px';e.style.display=d.on?'':'none';e.style.transform=`translate(-50%,-50%) rotate(${d.r}deg) scale(${d.s})`;}
+function place(d){if(d.lock){d.x=d.lx;d.y=d.ly;d.s=d.ls;d.r=d.lr;}const e=els[d.id];e.style.left=d.x+'px';e.style.top=d.y+'px';e.style.display=d.on?'':'none';e.style.transform=`translate(-50%,-50%) rotate(${d.r}deg) scale(${d.s})`;if(d.len&&e.firstElementChild){e.firstElementChild.style.width=d.len+'px';const a=((d.r%360)+540)%360-180;e.querySelector('.dml').style.transform=Math.abs(a)>90?'rotate(180deg)':'';}}
 function setText(id,v){const e=els[id];const t=e.querySelector('.title,.tag,.desc,.dml')||e.querySelector('.badge span:last-child');t.textContent=v;}
 document.querySelectorAll('[data-t]').forEach(i=>{const f=()=>{setText(i.dataset.t,i.value);fitAll();if(st.mode==='min'&&['orig','qual','size'].includes(i.dataset.t))layRow();};i.addEventListener('input',f);f();});
 document.querySelectorAll('[data-on]').forEach(i=>{i.addEventListener('change',()=>{const d=get(i.dataset.on);d.on=i.checked;place(d);fitAll();if(st.mode==='min')layRow();});});
@@ -222,16 +215,16 @@ $('#vp').onclick=()=>{st.count=Math.min(99,st.count+1);cnt();if(st.mode==='min')
 cnt();
 function pal(h,s,dark,c){
 const a=c?h:h+22,b=c?h:h+50;
-const sm=Math.min(s,42);
+const sm=Math.min(s,42),lt=(st.lum||0)>.62;
 const t=dark?{
   bg:H(h,16,12),tx:H(h,10,90),tx2:H(h,8,66),
   p:H(h,Math.round(sm*0.9),72),onp:H(h,Math.round(sm*0.6),14),
-  pc:H(h,20,26),onpc:H(h,30,88),sc:H(a,24,33),onsc:H(a,20,92),
+  pc:H(h,20,26),bl:lt?H(h,20,26):H(h,18,36),onpc:H(h,30,88),sc:H(a,24,33),onsc:H(a,20,92),
   tc:H(b,42,38),ontc:H(b,30,95),sf:H(h,12,17),sf2:H(h,12,22),ol:H(h,7,50)
 }:{
   bg:H(h,24,96),tx:H(h,14,15),tx2:H(h,10,38),
   p:H(h,Math.round(sm*0.85),46),onp:'#fff',
-  pc:H(h,38,89),onpc:H(h,30,20),sc:H(a,30,82),onsc:H(a,34,16),
+  pc:H(h,38,89),bl:H(h,34,lt?78:90),onpc:H(h,30,20),sc:H(a,30,82),onsc:H(a,34,16),
   tc:H(b,34,84),ontc:H(b,45,14),sf:H(h,20,93),sf2:H(h,16,88),ol:H(h,8,66)
 };
 return t;
@@ -247,8 +240,9 @@ $('#mD').onclick=()=>{st.dark=true;$('#mD').classList.add('on');$('#mL').classLi
 function rgb2hsl(r,g,b){r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,d=M-m;let h=0,s=0;if(d){s=d/(1-Math.abs(2*l-1));h=M===r?((g-b)/d)%6:M===g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360;}return[h,s,l];}
 function extract(img){
 const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.drawImage(img,0,0,64,64);
-const d=x.getImageData(0,0,64,64).data;const b=Array.from({length:12},()=>({w:0,h:0,s:0}));
-for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;const[h,s,l]=rgb2hsl(d[i],d[i+1],d[i+2]);const w=s*(1-Math.abs(2*l-1));if(w<.05)continue;const k=Math.floor(h/30)%12;b[k].w+=w;b[k].h+=h*w;b[k].s+=s*w;}
+const d=x.getImageData(0,0,64,64).data;const b=Array.from({length:12},()=>({w:0,h:0,s:0}));let ls=0,ln=0;
+for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;const[h,s,l]=rgb2hsl(d[i],d[i+1],d[i+2]);ls+=l;ln++;const w=s*(1-Math.abs(2*l-1));if(w<.05)continue;const k=Math.floor(h/30)%12;b[k].w+=w;b[k].h+=h*w;b[k].s+=s*w;}
+st.lum=ln?ls/ln:.5;
 const r=b.filter(o=>o.w>0).sort((a,c)=>c.w-a.w).slice(0,5).map(o=>{const s=o.s/o.w*100;return{h:o.h/o.w,s:s>15?Math.min(85,Math.max(40,s)):s};});
 return r.length?r:[{h:st.h,s:10}];
 }
@@ -290,11 +284,12 @@ function sel(id){
 st.sel=id;Object.values(els).forEach(e=>e.classList.remove('sel'));
 document.querySelectorAll('#pick .chip').forEach(c=>c.classList.toggle('on',c.dataset.id===id));
 $('#sbar').classList.toggle('show',!!id);
-$('#del').style.display=id&&id.startsWith('rnd')?'':'none';
+const dm=/^ln\d/.test(id||'');$('#dt').style.display=dm?'block':'none';$('#rsw').style.display=dm?'none':'';$('#rlw').style.display=dm?'':'none';$('#rr').min=dm?-180:-45;$('#rr').max=dm?180:45;if(dm){$('#rl').value=get(id).len;$('#dt').value=els[id].querySelector('.dml').textContent;}
+$('#del').style.display=id&&(id.startsWith('rnd')||/^ln\d/.test(id))?'':'none';
 if(id){els[id].classList.add('sel');const d=get(id);$('#rs').value=d.s;$('#rr').value=d.r;$('#sname').textContent=NAMES[id];$('#rs').disabled=$('#rr').disabled=!!d.lock;}
 }
 const pk=$('#pick');
-function ORD(){const o=['title','tag','img','img2','img3','orig','qual','size','var','dimh','dimv','wm','shape','deco'];return o.filter(k=>NAMES[k]).concat(Object.keys(NAMES).filter(k=>!o.includes(k)));}
+function ORD(){const o=['title','tag','img','img2','img3','orig','qual','size','var','wm','shape','deco'];return o.filter(k=>NAMES[k]).concat(Object.keys(NAMES).filter(k=>!o.includes(k)));}
 function chips(){pk.innerHTML='';ORD().forEach(id=>{
 const r=document.createElement('div');r.className='row';r.style.cssText='width:100%;margin:2px 0';
 const c=document.createElement('button');c.className='chip'+(id===st.sel?' on':'');c.dataset.id=id;c.textContent=NAMES[id];c.onclick=()=>sel(id);
@@ -303,8 +298,9 @@ const k=document.createElement('input');k.type='checkbox';k.className='sw';k.che
 g.append('Kunci',k);r.append(c,g);pk.appendChild(r);});}
 chips();
 $('#rs').oninput=e=>{if(!st.sel)return;const d=get(st.sel);d.s=+e.target.value;place(d);};
-$('#rr').oninput=e=>{if(!st.sel)return;const d=get(st.sel);d.r=+e.target.value;place(d);};
-$('#rst').onclick=()=>{if(!st.sel)return;const d=get(st.sel),o=DEF.find(x=>x.id===d.id);if(d.lock)return;d.x=o.x;d.y=o.y;d.s=o.s;d.r=o.r;place(d);sel(d.id);};
+$('#rl').oninput=e=>{if(!st.sel)return;const d=get(st.sel);if(!d.len)return;d.len=+e.target.value;place(d);};
+$('#rr').oninput=e=>{if(!st.sel)return;const d=get(st.sel);let v=+e.target.value;if(d.len){const q=Math.round(v/90)*90;if(Math.abs(v-q)<4){v=q;e.target.value=v;}}d.r=v;place(d);};
+$('#rst').onclick=()=>{if(!st.sel)return;const d=get(st.sel),o=DEF.find(x=>x.id===d.id);if(d.lock)return;d.x=o.x;d.y=o.y;d.s=o.s;d.r=o.r;if(o.len)d.len=o.len;place(d);sel(d.id);};
 function tapOff(ev){const x=ev.clientX,y=ev.clientY;const end=()=>{removeEventListener('pointerup',up);removeEventListener('pointercancel',end);};const up=u=>{end();if(Math.hypot(u.clientX-x,u.clientY-y)<8)sel(null);};addEventListener('pointerup',up);addEventListener('pointercancel',end);}
 stage.addEventListener('pointerdown',ev=>{
 const e=ev.target.closest('.el');
@@ -379,6 +375,15 @@ st.n=0;st.f=1;st.m=660;arrange();autoDeco(LAY[0]);syncOn();sizeChips();sel(null)
 }
 $('#add').onclick=addRandom;
 $('#shuf').onclick=shuffle;
+function addLine(){
+const n=(st.nl=(st.nl||0)+1),id='ln'+n,e=document.createElement('div');e.className='el';e.dataset.id=id;e.innerHTML=HTML.ln;
+inner.insertBefore(e,els.wm);els[id]=e;
+const d={id,x:540,y:560+((n-1)%4)*70,s:1,r:0,len:400,on:true};
+D.push(d);DEF.push(JSON.parse(JSON.stringify(d)));NAMES[id]='Garis '+n;
+setText(id,'10 cm');place(d);chips();sel(id);toast('Garis ditambah, atur di bawah kanvas');
+}
+$('#addLn').onclick=addLine;
+$('#dt').oninput=e=>{const id=st.sel;if(!id)return;setText(id,e.target.value);};
 $('#del').onclick=()=>{if(!st.sel)return;removeEl(st.sel);chips();sel(null);};
 const MOON='<svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>';
 const SUN='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>';
@@ -548,7 +553,7 @@ document.querySelectorAll('[data-t]').forEach(i=>setText(i.dataset.t,i.value));
 syncOn();decoVis();$('#gd').onchange();fitAll();
 if(st.mode==='min')layRow();
 }
-const QT=[['Original','[data-on=orig]'],['Berkualitas','[data-on=qual]'],['Berat','[data-on=size]'],['Varian','[data-on=var]'],['Garis lebar','[data-on=dimh]'],['Garis tinggi','[data-on=dimv]'],['Tagline','[data-on=tag]'],['Dekor','#decoOn'],['Watermark','#wmOn']];
+const QT=[['Original','[data-on=orig]'],['Berkualitas','[data-on=qual]'],['Berat','[data-on=size]'],['Varian','[data-on=var]'],['Tagline','[data-on=tag]'],['Dekor','#decoOn'],['Watermark','#wmOn']];
 function qtSync(){document.querySelectorAll('#qt .chip').forEach((c,i)=>c.classList.toggle('on',$(QT[i][1]).checked));}
 QT.forEach(q=>{const c=document.createElement('button');c.className='chip';c.textContent=q[0];c.onclick=()=>{const i=$(q[1]);i.checked=!i.checked;i.dispatchEvent(new Event('change'));qtSync();};$('#qt').appendChild(c);});
 document.querySelectorAll('[data-on],#decoOn,#wmOn').forEach(i=>i.addEventListener('change',qtSync));
