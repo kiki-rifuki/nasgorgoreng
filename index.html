@@ -118,40 +118,40 @@ input[type=range]{height:30px;width:100%;accent-color:var(--p);margin:2px 0 0}
 <div class="dots" id="dots"></div>
 <h2>Hapus background</h2>
 <div class="chips" id="bgs"><button class="chip on" data-i="0">Foto 1</button><button class="chip" data-i="1">Foto 2</button><button class="chip" data-i="2">Foto 3</button></div>
-<div class="row"><span>Toleransi warna</span></div><input type="range" id="bgt" min="5" max="100" step="1" value="30">
-<div class="row"><span>Warna latar</span><div class="chips" style="align-items:center"><button class="chip on" id="bga">Auto</button><input type="color" id="bgc" value="#ffffff" style="width:44px;height:36px;border:0;background:none;padding:0"></div></div>
-<div class="row"><span>Hapus juga area dalam</span><input type="checkbox" class="sw" id="bgi"></div>
+<div class="row"><span>Toleransi warna</span></div><input type="range" id="bgt" aria-label="Toleransi warna" min="5" max="100" step="1" value="30">
+<div class="row"><span>Warna latar</span><div class="chips" style="align-items:center"><button class="chip on" id="bga">Auto</button><input type="color" id="bgc" aria-label="Warna latar" value="#ffffff" style="width:44px;height:36px;border:0;background:none;padding:0"></div></div>
+<div class="row"><span>Hapus juga area dalam</span><input type="checkbox" class="sw" id="bgi" aria-label="Hapus juga area dalam"></div>
 <div class="row"><button class="btn sm" id="bgr" style="flex:1">Hapus BG</button><button class="btn t sm" id="bgb" style="flex:1">Balikin</button></div>
 <h2>Ukuran kanvas</h2>
 <div class="chips" id="cvc"><button class="chip on" data-w="1080" data-h="1080">1:1</button><button class="chip" data-w="1920" data-h="1080">16:9</button><button class="chip" data-w="1440" data-h="1080">4:3</button><button class="chip" id="cvx">Custom</button></div>
-<div class="row" id="cvr" style="display:none"><input type="number" id="cw" value="1080" style="flex:1;min-width:0;width:auto"><span>x</span><input type="number" id="ch" value="1080" style="flex:1;min-width:0;width:auto"><button class="btn t sm" id="cok">Terapkan</button></div>
+<div class="row" id="cvr" style="display:none"><input type="number" id="cw" aria-label="Lebar kanvas" value="1080" style="flex:1;min-width:0;width:auto"><span>x</span><input type="number" id="ch" aria-label="Tinggi kanvas" value="1080" style="flex:1;min-width:0;width:auto"><button class="btn t sm" id="cok">Terapkan</button></div>
 <h2>Ukuran produk</h2>
 <div class="chips" id="szc"><button class="chip" data-f="0.6">Kecil</button><button class="chip" data-f="0.8">Sedang</button><button class="chip on" data-f="1">Besar</button></div>
 </div>
 <div class="sec" id="s-teks">
-<textarea data-t="title" rows="2" placeholder="Judul (Enter = baris baru)">Nama Produk Kamu</textarea>
-<textarea data-t="tag" rows="2" placeholder="Tagline">Tagline singkat yang bikin penasaran</textarea>
+<textarea data-t="title" aria-label="Judul" rows="2" placeholder="Judul (Enter = baris baru)">Nama Produk Kamu</textarea>
+<textarea data-t="tag" aria-label="Tagline" rows="2" placeholder="Tagline">Tagline singkat yang bikin penasaran</textarea>
 </div>
 <div class="sec" id="s-label">
 <p class="hint" style="margin-top:0">Ketuk buat tampil atau sembunyiin:</p>
 <div class="chips" id="qt" style="margin-bottom:8px"></div>
 <p class="hint" style="margin:10px 0 0">Label original</p>
-<input type="text" data-t="orig" value="Original">
+<input type="text" data-t="orig" aria-label="Label original" value="Original">
 <p class="hint" style="margin:10px 0 0">Label kualitas</p>
-<input type="text" data-t="qual" value="Berkualitas">
+<input type="text" data-t="qual" aria-label="Label kualitas" value="Berkualitas">
 <div class="row"><span>Jumlah varian</span><div class="chips"><button class="btn t sm" id="vm">-</button><button class="btn t sm" id="vp">+</button></div></div>
 <p class="hint" style="margin:10px 0 0">Label berat</p>
-<input type="text" data-t="size" value="120 gram" placeholder="mis. 120 gram">
+<input type="text" data-t="size" aria-label="Label berat" value="120 gram" placeholder="mis. 120 gram">
 <p class="hint" style="margin:10px 0 0">Garis ukuran</p>
 <button class="btn t sm" id="addLn">+ Tambah garis</button>
 <h2>Watermark</h2>
-<input type="text" id="wmT" placeholder="Teks watermark, mis. @tokolu">
+<input type="text" id="wmT" aria-label="Teks watermark" placeholder="Teks watermark, mis. @tokolu">
 <div class="row"><label class="btn t sm" for="wmF">Logo</label><input id="wmF" type="file" accept="image/*" hidden><button class="btn t sm" id="wmX">Hapus logo</button></div>
-<div class="row"><span>Opasitas</span></div><input type="range" id="wmO" min="0.1" max="1" step="0.05" value="0.4">
+<div class="row"><span>Opasitas</span></div><input type="range" id="wmO" aria-label="Opasitas watermark" min="0.1" max="1" step="0.05" value="0.4">
 <p class="hint">Geser watermark di kanvas, atau pilih lewat tab elemen kalau susah dipencet.</p>
 </div>
 <div class="sec" id="s-elemen">
-<div class="row"><span>Garis bantu</span><input type="checkbox" class="sw" id="gd"></div>
+<div class="row"><span>Garis bantu</span><input type="checkbox" class="sw" id="gd" aria-label="Garis bantu"></div>
 <p class="hint">Kunci elemen biar ga ikut geser. Pilih elemen buat atur ukuran dan putarannya di bar bawah.</p>
 <div class="chips" id="pick"></div>
 </div>
@@ -164,10 +164,10 @@ input[type=range]{height:30px;width:100%;accent-color:var(--p);margin:2px 0 0}
 <div hidden id="hsw"><input type="checkbox" class="sw" data-on="tag"><input type="checkbox" class="sw" data-on="orig" checked><input type="checkbox" class="sw" data-on="qual" checked><input type="checkbox" class="sw" data-on="var" checked><input type="checkbox" class="sw" data-on="size" checked><input type="checkbox" class="sw" id="decoOn"><input type="checkbox" class="sw" id="wmOn" checked></div>
 <div id="area">
 <div id="view"><div id="scaler"><div id="stage"><div id="inner"></div></div></div><div id="gl"></div></div>
-<div id="sbar"><b id="sname"></b><label id="rsw">Ukuran<input type="range" id="rs" min="0.3" max="2.5" step="0.01" value="1"></label><label id="rrw">Putar<input type="range" id="rr" min="-45" max="45" step="1" value="0"></label><label id="rlw" style="display:none">Panjang<input type="range" id="rl" min="200" max="1000" step="1" value="640"></label><button class="btn t sm" id="rst">Reset</button><button class="btn t sm" id="del" style="display:none">Hapus</button><input type="text" id="dt" placeholder="Teks garis, mis. 10 cm"></div>
+<div id="sbar"><b id="sname"></b><label id="rsw">Ukuran<input type="range" id="rs" min="0.3" max="2.5" step="0.01" value="1"></label><label id="rrw">Putar<input type="range" id="rr" min="-45" max="45" step="1" value="0"></label><label id="rlw" style="display:none">Panjang<input type="range" id="rl" min="200" max="1000" step="1" value="640"></label><button class="btn t sm" id="rst">Reset</button><button class="btn t sm" id="del" style="display:none">Hapus</button><input type="text" id="dt" aria-label="Teks garis" placeholder="Teks garis, mis. 10 cm"></div>
 </div>
 <div id="toast"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="html2canvas.min.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 const root=document.documentElement,stage=$('#stage'),inner=$('#inner'),view=$('#view'),scaler=$('#scaler'),area=$('#area'),panel=$('#panel');
@@ -207,7 +207,7 @@ const SL=['img','img2','img3'];
 const POS={1:[[0,0,1,0]],2:[[-170,0,.68,-5],[170,0,.68,6]],3:[[0,0,.82,0],[-235,25,.6,-8],[235,25,.6,8]]};
 function place(d){if(d.lock){d.x=d.lx;d.y=d.ly;d.s=d.ls;d.r=d.lr;}const e=els[d.id];e.style.left=d.x+'px';e.style.top=d.y+'px';e.style.display=d.on?'':'none';e.style.transform=`translate(-50%,-50%) rotate(${d.r}deg) scale(${d.s})`;if(d.len&&e.firstElementChild){e.firstElementChild.style.width=d.len+'px';const a=((d.r%360)+540)%360-180;e.querySelector('.dml').style.transform=Math.abs(a)>90?'rotate(180deg)':'';}}
 function setText(id,v){const e=els[id];const t=e.querySelector('.title,.tag,.desc,.dml')||e.querySelector('.badge span:last-child');t.textContent=v;}
-document.querySelectorAll('[data-t]').forEach(i=>{const f=()=>{setText(i.dataset.t,i.value);fitAll();if(st.mode==='min'&&['orig','qual','size'].includes(i.dataset.t))layRow();};i.addEventListener('input',f);f();});
+document.querySelectorAll('[data-t]').forEach(i=>{const f=()=>{setText(i.dataset.t,i.value);fitAll();if(st.mode==='min')layRow();};i.addEventListener('input',f);f();});
 document.querySelectorAll('[data-on]').forEach(i=>{i.addEventListener('change',()=>{const d=get(i.dataset.on);d.on=i.checked;place(d);fitAll();if(st.mode==='min')layRow();});});
 function cnt(){els.var.querySelector('.badge span:last-child').textContent=st.count+' Varian';}
 $('#vm').onclick=()=>{st.count=Math.max(1,st.count-1);cnt();if(st.mode==='min')layRow();};
@@ -248,7 +248,7 @@ return r.length?r:[{h:st.h,s:10}];
 }
 function dots(list){
 const w=$('#dots');w.innerHTML='';
-list.forEach((c,i)=>{const b=document.createElement('button');b.className='dot'+(i===0?' on':'');b.style.background=H(c.h,Math.max(c.s,20),50);b.onclick=()=>{st.h=c.h;st.s=c.s;applyAll();w.querySelectorAll('.dot').forEach(x=>x.classList.remove('on'));b.classList.add('on');};w.appendChild(b);});
+list.forEach((c,i)=>{const b=document.createElement('button');b.className='dot'+(i===0?' on':'');b.setAttribute('aria-label','Warna tema '+(i+1));b.style.background=H(c.h,Math.max(c.s,20),50);b.onclick=()=>{st.h=c.h;st.s=c.s;applyAll();w.querySelectorAll('.dot').forEach(x=>x.classList.remove('on'));b.classList.add('on');};w.appendChild(b);});
 st.h=list[0].h;st.s=list[0].s;applyAll();
 }
 function arrange(){
@@ -258,12 +258,14 @@ ld.forEach((id,i)=>{const d=get(id),p=POS[n][i];d.on=true;d.x=540+p[0];d.y=m+p[1
 const sh=get('shape');sh.x=540;sh.y=m;sh.s=f;place(sh);
 }
 function slotUI(){SL.forEach((id,i)=>{document.querySelector('label[for=f'+(i+1)+']').classList.toggle('t',!els[id].querySelector('img'));});}
+function fitImage(img,maxW,maxH,mime){const sc=Math.min(1,maxW/img.width,maxH/img.height),w=Math.max(1,Math.round(img.width*sc)),h=Math.max(1,Math.round(img.height*sc));const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);return c.toDataURL(mime,.92);}
 SL.forEach((id,i)=>{$('#f'+(i+1)).addEventListener('change',e=>{
 const f=e.target.files[0];if(!f)return;
 const r=new FileReader();
 r.onload=()=>{const im=new Image();im.onload=()=>{
-const t=document.createElement('img');t.src=r.result;t.draggable=false;const q=Math.min(720/im.width,720/im.height);t.style.cssText='display:block;width:'+Math.round(im.width*q)+'px;height:'+Math.round(im.height*q)+'px;pointer-events:none';
-st.orig[id]=r.result;
+const url=fitImage(im,2000,2000,f.type==='image/png'?'image/png':'image/jpeg');
+const t=document.createElement('img');t.src=url;t.draggable=false;const q=Math.min(720/im.width,720/im.height);t.style.cssText='display:block;width:'+Math.round(im.width*q)+'px;height:'+Math.round(im.height*q)+'px;pointer-events:none';
+st.orig[id]=url;
 const other=SL.some((o,j)=>j!==i&&els[o].querySelector('img'));
 els[id].innerHTML='';els[id].appendChild(t);
 if(i===0||!other)dots(extract(im));
@@ -294,7 +296,7 @@ function chips(){pk.innerHTML='';ORD().forEach(id=>{
 const r=document.createElement('div');r.className='row';r.style.cssText='width:100%;margin:2px 0';
 const c=document.createElement('button');c.className='chip'+(id===st.sel?' on':'');c.dataset.id=id;c.textContent=NAMES[id];c.onclick=()=>sel(id);
 const g=document.createElement('div');g.style.cssText='display:flex;align-items:center;gap:8px;font-size:14px;color:var(--tx2)';
-const k=document.createElement('input');k.type='checkbox';k.className='sw';k.checked=!!get(id).lock;k.onchange=()=>setLock(id,k.checked);
+const k=document.createElement('input');k.type='checkbox';k.className='sw';k.setAttribute('aria-label','Kunci '+NAMES[id]);k.checked=!!get(id).lock;k.onchange=()=>setLock(id,k.checked);
 g.append('Kunci',k);r.append(c,g);pk.appendChild(r);});}
 chips();
 $('#rs').oninput=e=>{if(!st.sel)return;const d=get(st.sel);d.s=+e.target.value;place(d);};
@@ -338,7 +340,7 @@ const d={id,auto:!!o.q,x:o.x!==undefined?o.x:Math.round(rnd(120,960)),y:o.y!==un
 D.push(d);DEF.push(JSON.parse(JSON.stringify(d)));NAMES[id]='Acak '+st.n;
 place(d);if(!o.q){chips();sel(id);}
 }
-function removeEl(id){els[id].remove();delete els[id];D.splice(D.findIndex(d=>d.id===id),1);const i=DEF.findIndex(d=>d.id===id);if(i>=0)DEF.splice(i,1);delete NAMES[id];}
+function removeEl(id){if(st.sel===id)sel(null);els[id].remove();delete els[id];D.splice(D.findIndex(d=>d.id===id),1);const i=DEF.findIndex(d=>d.id===id);if(i>=0)DEF.splice(i,1);delete NAMES[id];}
 const LAY=[{t:[170,325],m:640},{t:[800,945],m:390},{t:[130,260],m:630}];
 function shuffle(){
 st.mode='rand';st.cap=1;theme();
@@ -368,12 +370,7 @@ pl.push([x,y]);addRandom({t:pool[n],x,y,z,q:1});n++;
 }
 chips();
 }
-function resetAll(){
-D.filter(d=>d.id.startsWith('rnd')).forEach(d=>removeEl(d.id));
-DEF.forEach(o=>{const d=get(o.id);if(!d)return;d.x=o.x;d.y=o.y;d.s=o.s;d.r=o.r;place(d);});
-st.n=0;st.f=1;st.m=660;arrange();autoDeco(LAY[0]);syncOn();sizeChips();sel(null);toast('Elemen direset');
-}
-$('#add').onclick=addRandom;
+$('#add').onclick=()=>addRandom();
 $('#shuf').onclick=shuffle;
 function addLine(){
 const n=(st.nl=(st.nl||0)+1),id='ln'+n,e=document.createElement('div');e.className='el';e.dataset.id=id;e.innerHTML=HTML.ln;
@@ -392,7 +389,7 @@ $('#dk').onclick=()=>{st.uiDark=!st.uiDark;uiTheme();dkIcon();try{localStorage.s
 dkIcon();
 D.forEach(place);
 function sizeChips(){const f=st.f;document.querySelectorAll('#szc .chip').forEach(c=>c.classList.toggle('on',Math.abs(+c.dataset.f-f)<.01));}
-document.querySelectorAll('#szc .chip').forEach(c=>c.onclick=()=>{st.f=+c.dataset.f;arrange();sizeChips();if(st.sel)sel(st.sel);});
+document.querySelectorAll('#szc .chip').forEach(c=>c.onclick=()=>{st.f=+c.dataset.f;arrange();if(st.mode==='min')layRow();sizeChips();if(st.sel)sel(st.sel);});
 function putImg(id,src){const t=document.createElement('img');t.onload=()=>{const q=Math.min(720/t.naturalWidth,720/t.naturalHeight);t.style.width=Math.round(t.naturalWidth*q)+'px';t.style.height=Math.round(t.naturalHeight*q)+'px';if(st.mode==='min')layRow();};t.src=src;t.draggable=false;t.style.cssText='display:block;pointer-events:none';els[id].innerHTML='';els[id].appendChild(t);}
 function removeBg(id){
 const src=st.orig[id];if(!src){toast('Upload fotonya dulu');return;}
@@ -402,7 +399,7 @@ const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getConte
 const d=x.getImageData(0,0,w,h),a=d.data;
 let br,bg,bb;
 if(st.bgc){const v=parseInt(st.bgc.slice(1),16);br=v>>16;bg=(v>>8)&255;bb=v&255;}
-else{let sr=0,sg=0,sb=0,n=0;for(const[cx,cy]of[[0,0],[w-6,0],[0,h-6],[w-6,h-6]])for(let j=0;j<6;j++)for(let i=0;i<6;i++){const k=((cy+j)*w+cx+i)*4;sr+=a[k];sg+=a[k+1];sb+=a[k+2];n++;}br=sr/n;bg=sg/n;bb=sb/n;}
+else{let sr=0,sg=0,sb=0,n=0;const sw=Math.min(6,w),sh=Math.min(6,h);for(const[cx,cy]of[[0,0],[w-sw,0],[0,h-sh],[w-sw,h-sh]])for(let j=0;j<sh;j++)for(let i=0;i<sw;i++){const k=((cy+j)*w+cx+i)*4;sr+=a[k];sg+=a[k+1];sb+=a[k+2];n++;}br=sr/n;bg=sg/n;bb=sb/n;}
 const T2=Math.pow((+$('#bgt').value)*3,2);
 const dist=k=>{const r=a[k]-br,g=a[k+1]-bg,b=a[k+2]-bb;return r*r+g*g+b*b;};
 const seen=new Uint8Array(w*h),q=[];
@@ -475,10 +472,16 @@ const k=Math.min(1,960/mw());
 if(116*k>=100){t.style.fontSize=Math.floor(116*k)+'px';return;}
 const w=raw.trim().split(/\s+/);
 if(w.length>1){
-let bi=1,bw=1e9;
-for(let i=1;i<w.length;i++){two(w.slice(0,i).join(' '),w.slice(i).join(' '));const x=mw();if(x<bw){bw=x;bi=i;}}
-const f=Math.floor(116*Math.min(1,960/bw));
-if(f>=56){two(w.slice(0,bi).join(' '),w.slice(bi).join(' '));t.style.fontSize=f+'px';return;}
+let lo=1,hi=w.length-1;
+while(lo<hi){
+const mid=Math.floor((lo+hi)/2);
+two(w.slice(0,mid).join(' '),w.slice(mid).join(' '));const a=mw();
+two(w.slice(0,mid+1).join(' '),w.slice(mid+1).join(' '));const b=mw();
+if(a<=b)hi=mid;else lo=mid+1;
+}
+two(w.slice(0,lo).join(' '),w.slice(lo).join(' '));
+const bw=mw(),f=Math.floor(116*Math.min(1,960/bw));
+if(f>=56){t.style.fontSize=f+'px';return;}
 }
 t.textContent=raw;t.style.whiteSpace='normal';
 let g=108;t.style.fontSize=g+'px';
@@ -505,21 +508,24 @@ function decoVis(){const v=$('#decoOn').checked;D.filter(d=>d.id==='deco'||d.id.
 $('#decoOn').onchange=decoVis;
 syncOn();decoVis();
 const WM={t:'',o:.4,img:'',on:true,v:2};
+let wmT;
+function wmSaveNow(){try{localStorage.setItem('wm',JSON.stringify(WM));}catch(_){toast('Watermark tidak tersimpan');}}
+function wmSave(){clearTimeout(wmT);wmT=setTimeout(wmSaveNow,300);}
+addEventListener('pagehide',()=>{clearTimeout(wmT);wmSaveNow();});
 function wmApply(){
 const d=get('wm'),e=els.wm,im=e.querySelector('img');
 e.querySelector('span').textContent=WM.t;
 if(WM.img){im.onload=()=>{if(st.mode==='min')layRow();};im.src=WM.img;im.style.display='block';}else{im.removeAttribute('src');im.style.display='none';}
 e.style.opacity=WM.o;
 d.on=WM.on&&!!(WM.t||WM.img);place(d);if(st.mode==='min')layRow();
-try{localStorage.setItem('wm',JSON.stringify(WM));}catch(_){}
+wmSave();
 }
 try{const sv=JSON.parse(localStorage.getItem('wm')||'{}');if(sv.v!==2)delete sv.o;Object.assign(WM,sv,{v:2});}catch(_){}
-if(WM.o===.5)WM.o=.85;
 $('#wmT').value=WM.t;$('#wmO').value=WM.o;$('#wmOn').checked=WM.on;
 $('#wmT').oninput=e=>{WM.t=e.target.value;wmApply();};
 $('#wmO').oninput=e=>{WM.o=+e.target.value;wmApply();};
 $('#wmOn').onchange=e=>{WM.on=e.target.checked;wmApply();};
-$('#wmF').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{WM.img=r.result;wmApply();};r.readAsDataURL(f);};
+$('#wmF').onchange=e=>{const f=e.target.files[0];if(!f)return;e.target.value='';const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{WM.img=fitImage(im,600,144,'image/png');wmApply();};im.onerror=()=>toast('Format logo tidak didukung');im.src=r.result;};r.onerror=()=>toast('Gagal baca logo, coba lagi');r.readAsDataURL(f);};
 $('#wmX').onclick=()=>{WM.img='';wmApply();};
 wmApply();
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
