@@ -18,6 +18,22 @@ ta.dispatchEvent(new Event('input'));
 const title=d.querySelector('.title');
 ok('title escapes HTML',title.querySelector('img')===null&&title.textContent.includes('<img'));
 
+w.sel('title');
+const dt=d.querySelector('#dt');
+dt.value='Judul Baru';
+dt.dispatchEvent(new Event('input'));
+ok('bottom bar edits title and syncs panel',d.querySelector('.title').textContent==='Judul Baru'&&ta.value==='Judul Baru');
+w.sel('orig');
+dt.value='Asli';
+dt.dispatchEvent(new Event('input'));
+ok('bottom bar edits badge and syncs panel',d.querySelector('.el[data-id="orig"] .badge span:last-child').textContent==='Asli'&&d.querySelector('[data-t="orig"]').value==='Asli');
+w.sel('wm');
+dt.value='@toko';
+dt.dispatchEvent(new Event('input'));
+ok('bottom bar edits watermark and syncs panel',d.querySelector('.el[data-id="wm"] .wm span').textContent==='@toko'&&d.querySelector('#wmT').value==='@toko');
+w.sel('shape');
+ok('bottom bar text input hidden for non-text element',dt.style.display==='none');
+
 const c=d.createElement('canvas');c.width=4;c.height=4;
 const x=c.getContext('2d');
 x.fillStyle='#ff0000';x.fillRect(0,0,4,4);
