@@ -1,12 +1,12 @@
 # Promo M3 Studio
 
-Single-file promo image editor for making square and custom-size product promos in the browser. Text, badges, lines, watermark, product photos and simple background removal are all handled on the device.
+Promo image editor for making square and custom-size product promos in the browser. Text, badges, lines, watermark, product photos and simple background removal are all handled on the device.
 
 ## Run
 
 Open `index.html` in a modern browser. No build step or server is needed.
 
-`html2canvas.min.js` (version 1.4.1) is saved next to `index.html` because export needs it. Keep both files together.
+`html2canvas.min.js` (version 1.4.1) is saved next to `index.html` because export needs it. Keep these files together.
 
 ## Features
 
